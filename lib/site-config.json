@@ -220,6 +220,17 @@
       "navLabel": "How Scoring Works",
       "lastModified": "2026-12-11",
       "canonical": "/how-scoring-works/"
+    },
+    {
+      "path": "/answer/",
+      "contentKey": "answer",
+      "role": "tool_variant",
+      "title": "Minellion Answers by Date: Past Daily Answers, No Spoilers",
+      "description": "Browse Minellion answers by date: all 7 prompts of every recorded day, collapsed by default so nothing is spoiled until you open it. New records added daily.",
+      "index": true,
+      "navLabel": "Answer archive",
+      "lastModified": "2026-12-11",
+      "canonical": "/answer/"
     }
   ],
   "nav": [
@@ -230,6 +241,10 @@
     {
       "label": "How Scoring Works",
       "href": "/how-scoring-works/"
+    },
+    {
+      "label": "Answer archive",
+      "href": "/answer/"
     },
     {
       "label": "Pricing",

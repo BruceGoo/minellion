@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { reportArchiveOpen, reportAnswerReport, reportTaskComplete, reportTaskStart } from "@/lib/site-events";
-import { PROMPT_CATEGORIES, TIERS, tierFor, type DayRecord } from "@/lib/minellion-record";
+import { PROMPT_CATEGORIES, TIERS, tierFor, dayWords, type DayRecord } from "@/lib/minellion-record";
 
 type Loaded =
   | { kind: "loading" }
@@ -12,10 +13,6 @@ type Loaded =
 
 type Index = { dates?: unknown };
 
-function dayWords(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
-}
 
 async function fetchJson(url: string): Promise<unknown | null> {
   try {
@@ -79,33 +76,34 @@ export function DigTiers() {
   );
 }
 
-export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: string }) {
+export function TodaysDig({ t, contactHref, initialDate }: { t: UiStrings; contactHref: string; initialDate?: string }) {
   const uid = useId();
   const [load, setLoad] = useState<Loaded>({ kind: "loading" });
   const [index, setIndex] = useState<string[] | null>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const [shown, setShown] = useState<string | null>(null);
+  const [shown, setShown] = useState<string | null>(initialDate ?? null);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       const today = new Date().toISOString().slice(0, 10) ?? "";
-      const [list, todays] = await Promise.all([fetchJson("/records/index.json"), fetchJson(`/records/${today}.json`)]);
+      const wanted = initialDate ?? today;
+      const [list, todays] = await Promise.all([fetchJson("/records/index.json"), fetchJson(`/records/${wanted}.json`)]);
       const dates = Array.isArray((list as Index)?.dates) ? ((list as Index).dates as unknown[]).filter((d): d is string => typeof d === "string").sort().reverse() : [];
       if (Array.isArray((list as { days?: unknown[] })?.days)) {
         for (const day of (list as { days: unknown[] }).days) if (day && typeof day === "object" && typeof (day as { date?: unknown }).date === "string") dates.push((day as { date: string }).date);
       }
       if (!alive) return;
       setIndex(dates);
-      const record = cleanRecord(todays, today);
-      if (record) return setLoad({ kind: "ready", record, today, todayRecorded: true });
-      const latest = dates.find((d) => d < today) ?? null;
+      const record = cleanRecord(todays, wanted);
+      if (record) return setLoad({ kind: "ready", record, today, todayRecorded: !initialDate });
+      const latest = initialDate ? null : (dates.find((d) => d < today) ?? null);
       const earlier = latest ? cleanRecord(await fetchJson(`/records/${latest ?? ""}.json`), latest) : null;
       if (!alive) return;
       setLoad(earlier ? { kind: "ready", record: earlier, today, todayRecorded: false } : { kind: "error" });
     })();
     return () => { alive = false; };
-  }, []);
+  }, [initialDate]);
 
   const pickDay = async (date: string) => {
     setOpen(null);

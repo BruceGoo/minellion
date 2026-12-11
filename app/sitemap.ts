@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } from "../lib/site-config";
 
 export const dynamic = "force-static";
@@ -20,5 +22,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // One answer record page per recorded day (/answer/<date>/), each dated by its own day.
+  let days: string[] = [];
+  try {
+    days = (JSON.parse(readFileSync(path.join(process.cwd(), "public", "records", "index.json"), "utf8")).dates as string[]) ?? [];
+  } catch {}
+  const records: MetadataRoute.Sitemap = days.map((date) => ({
+    url: absoluteSiteUrl(`/answer/${date}/`),
+    lastModified: date,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+  return [...primary, ...locales, ...records];
 }
