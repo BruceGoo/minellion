@@ -205,3 +205,14 @@
 .site-footer-col a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
 .site-footer-note { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
 .site-footer-small { max-width: 1200px; margin: 0 auto; padding: 12px 20px 28px; font-size: 15px; color: var(--muted); }
+
+/* ---- repair: reading rhythm, measure, no resting hairlines/shadows ---- */
+h1, h2, h3, .ss-lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.ss-flow > p { max-width: 72ch; }
+main h1 { font-size: var(--text-display, clamp(2.4rem, 5vw, 3.6rem)); }
+.ss-faq { display: flex; flex-direction: column; gap: var(--space-s, 12px); border-block-start: 0; }
+:where(.ss-faq-item, .ss-section details:not([class])) { border-block-end: 1px solid transparent; }
+.ss-plan[data-featured] { box-shadow: none; }
+.dig-table-wrap { overflow-x: auto; }
+.dig-table-wrap th, .dig-table-wrap td { white-space: nowrap; }

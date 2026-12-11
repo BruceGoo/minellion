@@ -121,7 +121,7 @@
     {
       "id": "about",
       "title": "How this record is made",
-      "body": "The record is played, not guessed. Each day the Daily is played once through, all seven answers are written down as accepted, and anything unusual is checked against the day's discussion on [Reddit](https://www.reddit.com/r/Krillion/) and the [YouTube runs](https://www.youtube.com/results?search_query=minellion+daily) posted that day.",
+      "body": "The record is played, not guessed. Each day the Daily is played once through, all seven answers are written down as accepted, and anything unusual is checked against the day's discussion on [Reddit](https://www.reddit.com/r/Krillion/) and the [YouTube runs](https://www.youtube.com/results?search_query=minellion+daily) posted that day. Each date you open here is one such round: the Minellion answer today, with every earlier day filed beside it.",
       "items": [
         {
           "title": "Played once a day",
@@ -158,7 +158,7 @@
     },
     {
       "question": "Are the answers the same for everyone?",
-      "answer": "Yes. The Daily is one set of seven prompts for the whole world on a given UTC date. Unlimited gives a different seven each time, so this record covers the Daily only."
+      "answer": "Yes. The Daily is one set of seven prompts for the whole world on a given UTC date. The game's repeatable mode deals a different seven each time, so this record covers the Daily only."
     },
     {
       "question": "What do the tiers mean?",

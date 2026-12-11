@@ -33,6 +33,7 @@
       "table": {
         "caption": "Free against Remove Ads",
         "columns": [
+          "",
           "Free",
           "Remove Ads"
         ],
@@ -40,7 +41,22 @@
           {
             "cells": [
               "Advertising",
-              "Shown on every page"
+              "Shown on every page",
+              "Removed"
+            ]
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$5, paid once"
+            ]
+          },
+          {
+            "cells": [
+              "Billing",
+              "Nothing to pay",
+              "One-time payment, nothing renews"
             ]
           }
         ]

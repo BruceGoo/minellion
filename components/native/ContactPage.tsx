@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Closing, inline } from "@/components/Layout";
+import { Section, Points, Closing, inline } from "@/components/Layout";
 import { ContactForm } from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
@@ -35,14 +35,6 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
 function SectionItems({ items }: { items?: { title?: string; body?: string }[] }) {
   if (!items?.length) return null;
   return (
-    <ul className="contact-list">
-      {items.map((it) => (
-        <li key={it.title ?? it.body}>
-          {it.title ? <strong>{inline(it.title)}</strong> : null}
-          {it.title && it.body ? " " : null}
-          {inline(it.body ?? "")}
-        </li>
-      ))}
-    </ul>
+    <Points items={items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
   );
 }

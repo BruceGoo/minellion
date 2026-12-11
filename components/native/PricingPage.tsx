@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Plans, PlanCard, Faq, inline } from "@/components/Layout";
+import { Section, Plans, PlanCard, Faq, Points, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
 

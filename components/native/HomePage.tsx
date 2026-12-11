@@ -13,7 +13,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   type Row = { cells?: string[]; sourceUrl?: string };
 type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
 const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
-  const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image;
+  const fallbackImage = (config as { ogImage?: string }).ogImage;
+  const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image
+    ?? (fallbackImage ? { src: fallbackImage, alt: "Copying the day's recorded answers from the Minellion Answer Today page" } : undefined);
   const revealLabel = content.ctas?.find((c) => c.href === "/")?.label ?? content.ctas?.[0]?.label;
 
   const copyTable = (table: CopyTable) => (
@@ -49,12 +51,12 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
 
         {sections.map((s) => {
           const list = s.items?.length
-            ? <ul key="l">{s.items.map((it) => <li key={it.title ?? it.body}>{it.title ? <><strong>{inline(it.title)}</strong> {inline(it.body ?? "")}</> : inline(it.body ?? "")}</li>)}</ul>
+            ? <Points key="l" items={s.items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
             : null;
           if (s.id === "back-to-the-dig") {
             return (
               <Closing key={s.id} id={s.id} title={s.title} line={s.body}
-                action={<Link className="ss-primary dig-closing" href="#todays-dig">{revealLabel}</Link>} />
+                action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
             );
           }
           if (s.id === "todays-answers") {
