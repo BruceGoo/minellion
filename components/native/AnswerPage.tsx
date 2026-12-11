@@ -1,15 +1,34 @@
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Faq, Closing } from "@/components/Layout";
+import { Section, Faq } from "@/components/Layout";
 import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { dayWords } from "@/lib/minellion-record";
 import Link from "next/link";
 
-/** /answers/: the answers archive by date, in the scoring guide's family of sections. */
+type ArchiveSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  link?: { label: string; href: string };
+  after?: string;
+};
+
+const SECTION_BODY = (s: ArchiveSection) =>
+  s.body ? (
+    <p>
+      {s.body}
+      {s.body && !s.link ? "" : " "}
+      {s.link ? <Link href={s.link.href}>{s.link.label}</Link> : null}
+      {s.after ?? ""}
+    </p>
+  ) : null;
+
+/** The archive's own content only: the day list, then what a visitor asks of it, in order. */
 export default function AnswerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const sections = content.sections ?? [];
+  const sections = (content.sections ?? []) as ArchiveSection[];
+  const contactHref = config.routes.some((r) => r.path.replace(/\/$/, "") === "/contact") ? "/contact/" : "/";
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
@@ -18,25 +37,22 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
         {sections.map((s, i) => (
           <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}
             aside={s.id === "date-archive" ? <DigTiers /> : undefined}>
-            {s.body ? <p>{s.body}</p> : null}
             {s.id === "date-archive" ? (
-              <ul>
-                <li><Link href="/unlimited/">Minellion Unlimited, the game's repeatable mode</Link></li>
-                <li><Link href="/infinite/">Minellion Infinite, the game's endless mode</Link></li>
-                <li><Link href="/vs-krillion/">Minellion vs Krillion</Link></li>
-              </ul>
+              <>
+                {SECTION_BODY(s)}
+                <TodaysDig t={t} contactHref={contactHref} />
+                <DayList />
+              </>
             ) : null}
-            {s.id === "date-archive" ? (
-              <TodaysDig t={t} contactHref="/contact/" />
-            ) : null}
-            {s.id === "date-archive" ? <DayList /> : null}
             {s.id === "browse-the-archive" ? (
-              <ul>
-                <li><Link href="/">Today's Minellion answers</Link></li>
-                <li><Link href="/how-scoring-works/">How Minellion scoring works: every tier and block</Link></li>
-                <li><Link href="/contact/">Report a wrong answer</Link></li>
-              </ul>
+              <>
+                {SECTION_BODY(s)}
+                <ul>
+                  <li><Link href={contactHref}>Report a wrong answer</Link></li>
+                </ul>
+              </>
             ) : null}
+            {s.id !== "date-archive" && s.id !== "browse-the-archive" ? SECTION_BODY(s) : null}
           </Section>
         ))}
         {content.faq?.length ? (
@@ -44,16 +60,12 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
             <Faq items={content.faq} />
           </Section>
         ) : null}
-        <Section id="related" title="Beside the archive">
+        <Section id="where-next" title="Where to go next" band={sections.length % 2 === 1}>
           <ul>
-            <li><Link href="/">Minellion Answer Today: today's seven answers, collapsed</Link></li>
-            <li><Link href="/how-scoring-works/">How Minellion scoring works</Link></li>
-            <li><Link href="/contact/">Send a correction</Link></li>
+            <li><Link href="/">Today's Minellion answers: all 7 prompts, collapsed</Link></li>
+            <li><Link href="/how-scoring-works/">How Minellion scoring works: every tier and its blocks</Link></li>
           </ul>
         </Section>
-        <Closing id="back-to-the-dig" title="Back to today's dig"
-          line="Open today's seven answers one prompt at a time."
-          action={<Link className="button" href="/">See today's answers</Link>} />
       </main>
       <SiteFooter route={route} config={config} />
     </>
@@ -74,15 +86,16 @@ export function DayList() {
   return sorted.length ? (
     <ul className="day-list">
       {sorted.map((d) => (
-        <li key={d}><Link href={`/answers/${d}/`}>Minellion answers for {dayWords(d)}</Link></li>
+        <li key={d}><Link href={`/answer/${d}/`}>Minellion answers for {dayWords(d)}</Link></li>
       ))}
     </ul>
   ) : <p>No day is recorded yet.</p>;
 }
 
-/** /answers/<date>/: one recorded day, with its seven prompts collapsed. */
+/** /answer/<date>/: one recorded day, with its seven prompts collapsed. */
 export function AnswerRecordPage({ route, content, config, date }: NativeRouteProps & { date: string }) {
   const t = uiStringsFor(config.language);
+  const contactHref = config.routes.some((r) => r.path.replace(/\/$/, "") === "/contact") ? "/contact/" : "/";
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
@@ -90,11 +103,15 @@ export function AnswerRecordPage({ route, content, config, date }: NativeRoutePr
         <Section id="answers" level={1} title={`Minellion answers for ${dayWords(date)}`}
           lead="All seven prompts of this day, collapsed so nothing is spoiled until you open it." />
         <Section id="record">
-          <TodaysDig t={t} contactHref="/contact/" initialDate={date} />
+          <TodaysDig t={t} contactHref={contactHref} initialDate={date} />
         </Section>
-        <Closing id="more" title="More days"
-          line="Every recorded day is in the answers archive."
-          action={<Link className="button" href="/answers/">Browse the answers archive</Link>} />
+        <Section id="where-next" title="Where to go next" band>
+          <ul>
+            <li><Link href="/">Back to today's answers</Link></li>
+            <li><Link href="/answer/">Browse the answers archive by date</Link></li>
+            <li><Link href="/how-scoring-works/">How Minellion scoring works</Link></li>
+          </ul>
+        </Section>
       </main>
       <SiteFooter route={route} config={config} />
     </>

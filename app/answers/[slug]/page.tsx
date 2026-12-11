@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { isPreviewDeployment, siteConfig } from "@/lib/site-config";
+import { isPreviewDeployment, siteConfig, absoluteSiteUrl } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { AnswerRecordPage } from "@/components/native/AnswerPage";
 import { dayWords } from "@/lib/minellion-record";
@@ -25,11 +25,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const title = `Minellion Answers for ${dayWords(slug)}: All 7 Prompts`;
-  const description = `Minellion answers for ${dayWords(slug)}: all 7 prompts of this day's daily, with rarity tier and points, collapsed so nothing is spoiled until you open it.`;
+  const day = dayWords(slug);
+  const title = `Minellion Answers for ${day}: all 7 prompts`;
+  const description = `Every Minellion Daily answer for ${day}, collapsed by default. Open a prompt to see the deepest answers and the blocks each dug.`;
   return {
     title,
     description,
+    alternates: { canonical: absoluteSiteUrl(`/answers/${slug}/`) },
     robots: isPreviewDeployment() ? { index: false, follow: false } : { index: true, follow: true },
   };
 }

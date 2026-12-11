@@ -33,5 +33,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.5,
   }));
+  // The same record under the archive's own spelling, /answer/<date>/, canonical to itself.
+  const byDate: MetadataRoute.Sitemap = days.map((date) => ({
+    url: absoluteSiteUrl(`/answer/${date}/`),
+    lastModified: date,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+  return [...primary, ...locales, ...records, ...byDate];
   return [...primary, ...locales, ...records];
 }
