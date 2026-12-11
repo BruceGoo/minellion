@@ -64,7 +64,6 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
                 {list}
                 {s.table ? copyTable(s.table) : null}
-                <p><Link href="/how-scoring-works/">How Minellion scoring works: every tier, depth and block</Link></p>
                 <p><Link href="/answer/">Minellion answers by date: every recorded day, collapsed</Link></p>
               </Section>
             );
