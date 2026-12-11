@@ -367,7 +367,9 @@ export async function handleApiRequest(request, env) {
     if (WORKER_ONLY_EVENTS.has(name)) return json({ error: "worker_only_event" }, 400);
     const props = cleanProps(body?.props);
     const ok = await recordEvent(env, { name, path: pathname, props, sid: sidOf(body, env), qa: request.headers.get("x-shipsite-qa-visit") ? 1 : 0 });
-    return ok ? json({ ok: true }) : json({ error: "store_unavailable" }, 503);
+    // A measurement is never an error to the visitor: when no store is bound (a local run before the
+    // database exists) the report is accepted and dropped, not failed.
+    return ok ? json({ ok: true, stored: true }) : json({ ok: true, stored: false }, 202);
   }
 
   // ---- contact ----
