@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Cards, Closing, inline } from "@/components/Layout";
+import { Section, Closing, inline } from "@/components/Layout";
 import { ContactForm } from "@/components/site/ContactForm";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
@@ -18,16 +18,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </Section>
         {content.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-            {s.items?.length ? (
-              <Cards>
-                {s.items.map((it) => (
-                  <article key={it.title} className="contact-card">
-                    <h3>{it.title}</h3>
-                    <p>{inline(it.body ?? "")}</p>
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
+            {s.items?.length ? <ul className="contact-list">{s.items.map((it) => <li key={it.title ?? it.body}>{it.title ? <><strong>{inline(it.title)}</strong> {inline(it.body ?? "")}</> : inline(it.body ?? "")}</li>)}</ul> : null}
           </Section>
         ))}
         {back ? <Closing id="back-to-the-dig" title={t.fanDisclaimer} action={<Link className="ss-primary" href={back.href}>{back.label}</Link>} /> : null}
