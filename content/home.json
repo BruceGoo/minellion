@@ -142,6 +142,19 @@
       ]
     },
     {
+      "id": "where-this-goes",
+      "title": "Where this site goes next",
+      "body": "Daily games live fast. The Minellion search wave appeared in December 2026, and the same pattern produced several one-month hits before it: dashillion has already faded to no search volume, and boreen draws about a tenth of what krillion does. This site is therefore planned around three things, and not around the head term alone.",
+      "items": [
+        "A second and third theme, ready before the first fades",
+        "The template is one played daily round, seven recorded answers and an archive. When a new game of this family takes off, the same record moves to it, so the work is not tied to one game's short life.",
+        "Not fighting minellion.io head on",
+        "That site ranks second with far more domain authority than this one. The home page aims at the longer phrase people actually type when they want the answer, Minellion Answer Today, not at the bare name.",
+        "Demand checked, not assumed",
+        "The keyword tools showed these terms as not indexed, which is the normal gap for words only weeks old. The demand shows elsewhere: five sites built dedicated pages for it, Google Trends shows it rising out of the minecraft root, and minellion.io reached about 2.1 million visits in a month."
+      ]
+    },
+    {
       "id": "back-to-the-dig",
       "title": "Back to the dig",
       "body": "Open today's seven answers, one at a time."
@@ -175,6 +188,10 @@
     {
       "question": "What if an answer is wrong?",
       "answer": "Use the Report a wrong answer link under each opened row. It opens the contact page with the date and prompt filled in, and a corrected record is published after the day's reports are checked."
+    },
+    {
+      "question": "Is there real demand for Minellion answers, or is it too new to tell?",
+      "answer": "The keyword planners list the term as not indexed, which is normal for a phrase a few weeks old and does not mean nobody searches it. The real signs are that five sites built dedicated pages for it, Google Trends shows it climbing out of the minecraft root, and minellion.io reached about 2.1 million visits in its first month."
     }
   ],
   "schema": {

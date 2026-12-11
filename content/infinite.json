@@ -1,0 +1,44 @@
+{
+  "title": "Minellion Infinite: The Endless Mode, Explained",
+  "description": "Minellion Infinite is the endless mode of the Minecraft guessing game: seven more prompts whenever you want them, for as long as you keep playing. How it differs from the Daily and where today's Daily answers are.",
+  "h1": "Minellion Infinite",
+  "heroText": "Infinite is the endless mode of Minellion. Where the Daily gives everyone the same seven prompts once per UTC day, Infinite keeps dealing new sets for as long as you keep playing.",
+  "ctas": [
+    { "label": "See today's Daily answers", "href": "/" }
+  ],
+  "sections": [
+    {
+      "id": "what-infinite-is",
+      "title": "What Infinite is",
+      "body": "Minellion has two modes. The Daily is the shared one: seven prompts, the same for every player, reset at UTC midnight, one attempt. The endless mode is the private one: it deals seven more prompts whenever a round ends, with no date and no limit.",
+      "items": [
+        { "title": "Same prompts, same scoring", "body": "Prompts still ask for a block, a mob, an item, a biome, a structure, a tool or an enchantment, and answers are still scored by how many players gave them." },
+        { "title": "A new set every round", "body": "Nothing carries over from one round to the next, and each player sees a different set." },
+        { "title": "No reset time", "body": "There is no countdown and no waiting: a new round starts when the last one ends." }
+      ]
+    },
+    {
+      "id": "infinite-or-unlimited",
+      "title": "Infinite or Unlimited",
+      "body": "The two words name the same idea: the repeatable mode that is not tied to the date. Players call it Unlimited and Infinite interchangeably, and neither one has a shared set of answers to look up.",
+      "items": [
+        { "title": "Daily answers", "body": "Shared by everyone and recorded here by date, on the home page for today and in the archive for every earlier day." },
+        { "title": "Endless-mode answers", "body": "Different for each player and each round, so they cannot be archived. Play the round and the results screen shows what each answer scored." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Minellion Infinite a separate game?",
+      "answer": "No. It is the endless, repeatable mode of Minellion, the Minecraft version of the Krillion daily guessing game."
+    },
+    {
+      "question": "Can the Infinite answers be looked up?",
+      "answer": "Not in a shared list, because every round deals its own prompts. The results screen at the end of each round shows the score and rarity of each of your answers."
+    },
+    {
+      "question": "Which answers does this site keep?",
+      "answer": "The Daily: seven prompts and their recorded answers for each UTC date, with the rarity tier and blocks for every answer."
+    }
+  ]
+}

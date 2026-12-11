@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import { PROMPT_CATEGORIES, TIERS, tierFor, type DayRecord } from "@/lib/minellion-record";
 
 type Loaded =
@@ -11,7 +12,7 @@ type Loaded =
 
 type Index = { dates?: unknown };
 
-function dayWords(iso: string): string {
+export function dayWords(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
 }
@@ -78,7 +79,7 @@ export function DigTiers() {
   );
 }
 
-export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: string }) {
+export function TodaysDig({ t, contactHref, date }: { t: UiStrings; contactHref: string; date?: string }) {
   const uid = useId();
   const [load, setLoad] = useState<Loaded>({ kind: "loading" });
   const [index, setIndex] = useState<string[] | null>(null);
@@ -89,22 +90,38 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
     let alive = true;
     (async () => {
       const today = new Date().toISOString().slice(0, 10) ?? "";
-      const [list, todays] = await Promise.all([fetchJson("/records/index.json"), fetchJson(`/records/${today}.json`)]);
+      const base = date ?? today;
+      const [list, todays] = await Promise.all([fetchJson("/records/index.json"), fetchJson(`/records/${base}.json`)]);
       const dates = Array.isArray((list as Index)?.dates) ? ((list as Index).dates as unknown[]).filter((d): d is string => typeof d === "string").sort().reverse() : [];
       if (Array.isArray((list as { days?: unknown[] })?.days)) {
         for (const day of (list as { days: unknown[] }).days) if (day && typeof day === "object" && typeof (day as { date?: unknown }).date === "string") dates.push((day as { date: string }).date);
       }
       if (!alive) return;
       setIndex(dates);
-      const record = cleanRecord(todays, today);
-      if (record) return setLoad({ kind: "ready", record, today, todayRecorded: true });
-      const latest = dates.find((d) => d < today) ?? null;
+const record = cleanRecord(todays, base);
+      if (record) return setLoad({ kind: "ready", record, today, todayRecorded: date ? base === today : true });
+      if (date) return setLoad(record ? { kind: "ready", record, today, todayRecorded: false } : { kind: "error" });
+      const latest = dates.find((d) => d < base) ?? null;
       const earlier = latest ? cleanRecord(await fetchJson(`/records/${latest ?? ""}.json`), latest) : null;
       if (!alive) return;
       setLoad(earlier ? { kind: "ready", record: earlier, today, todayRecorded: false } : { kind: "error" });
     })();
     return () => { alive = false; };
   }, []);
+
+  // The site's event record (one helper, at the moment each happens; never on load): the first reveal of a visit
+  // is task_start, a shown panel is task_complete, an opened archive day is archive_open.
+  const [started, setStarted] = useState(false);
+  const reveal = (i: number, prompt: string, hadAnswers: boolean) => {
+    if (open === i) return setOpen(null);
+    setOpen(i);
+    const date = shownDate ?? "";
+    if (!started) {
+      setStarted(true);
+      track("task_start", { date, prompt_no: i + 1 });
+    }
+    track("task_complete", { date, prompt_no: i + 1, had_answers: hadAnswers });
+  };
 
   const pickDay = async (date: string) => {
     setOpen(null);
@@ -115,6 +132,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
     const record = cleanRecord(await fetchJson(`/records/${date}.json`), date);
     if (record) {
       setShown(date);
+      track("archive_open", { date });
       document.getElementById("dig")?.scrollIntoView({ block: "start", behavior: "smooth" });
     }
   };
@@ -151,7 +169,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                   data-prompt-index={i}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => setOpen(isOpen ? null : i)}
+                  onClick={() => reveal(i, p.prompt, p.answers.length > 0)}
                 >
                   <span className="dig-row-n">{formatNumber(i + 1, "en")}</span>
                   <span className="dig-row-name">{p.prompt}</span>
@@ -178,6 +196,19 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                     ) : (
                       <p className="dig-panel-empty">{t.digNotOut}</p>
                     )}
+                    {p.answers.length ? (
+                      <button
+                        type="button"
+                        className="dig-copy"
+                        data-shipsite-export="text"
+                        onClick={() => {
+                          track("export", { format: "text", date: shownDate ?? "", prompt_no: i + 1 });
+                          void navigator.clipboard?.writeText(`${p.prompt}: ${p.answers.map((a) => `${a.name} (${a.blocks})`).join(", ")}`).catch(() => undefined);
+                        }}
+                      >
+                        {t.digCopy}
+                      </button>
+                    ) : null}
                     <a className="dig-report" href={`${contactHref}?date=${encodeURIComponent(shownDate ?? "")}&prompt=${encodeURIComponent(p.prompt)}`}>{t.digReport}</a>
                   </div>
                 ) : null}
@@ -202,7 +233,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
             ))}
           </ul>
         </nav>
-      ) : null}
+          ) : null}
     </section>
   );
 }

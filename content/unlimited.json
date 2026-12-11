@@ -1,0 +1,44 @@
+{
+  "title": "Minellion Unlimited: What It Is and What This Site Records",
+  "description": "Minellion Unlimited gives seven more prompts after the Daily, as often as you like. This page explains how it differs from the Daily and what Minellion Answer Today records for each.",
+  "h1": "Minellion Unlimited",
+  "heroText": "Unlimited is the second mode of Minellion: after the Daily it deals seven more prompts, and you can play it again as often as you like. The Daily is the same seven for everyone, once a day.",
+  "ctas": [
+    { "label": "See today's Daily answers", "href": "/" }
+  ],
+  "sections": [
+    {
+      "id": "how-unlimited-works",
+      "title": "How Unlimited works",
+      "body": "The Daily is locked to the UTC date: one set of seven prompts for the whole world, one attempt. Unlimited deals a fresh set of seven when you ask for it, with the same six rarity tiers from Basic up to One in a Minellion.",
+      "items": [
+        { "title": "Same rules", "body": "Each prompt is still typed, still scored by how many players gave your answer, and still tagged Basic, Uncommon, Rare, Legendary, Mythic or One in a Minellion." },
+        { "title": "New sets every time", "body": "Every round of Unlimited deals its own seven prompts, so no two visitors see the same set and no single page can hold the answers to all of them." },
+        { "title": "No countdown", "body": "Only the Daily resets at UTC midnight. Unlimited has nothing to wait for." }
+      ]
+    },
+    {
+      "id": "what-this-site-records",
+      "title": "What this site records",
+      "body": "Minellion Answer Today is the archive of the Daily. Each day's seven prompts and their recorded answers are kept by date, so a missed day can still be looked up.",
+      "items": [
+        { "title": "The Daily", "body": "Every recorded day holds its seven prompts, the answers with the blocks each one earned, and the rarity tier of each." },
+        { "title": "Not Unlimited", "body": "Unlimited sets are dealt at random to each player, so there is no shared answer to record for them. A wrong Daily answer can be reported through the contact page with its date and prompt number." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Minellion Unlimited free?",
+      "answer": "Yes. Unlimited is one of the game's own two modes and is free to play on the official site. This answers site is free as well and needs no account."
+    },
+    {
+      "question": "Where are the Unlimited answers?",
+      "answer": "There are no shared ones: each Unlimited round deals its own seven prompts. The Daily answers are the ones shared by every player, and those are on the home page and in the archive."
+    },
+    {
+      "question": "Does Unlimited change at UTC midnight?",
+      "answer": "No. Only the Daily is tied to the date. Unlimited can be replayed at any time and starts a new set each round."
+    }
+  ]
+}

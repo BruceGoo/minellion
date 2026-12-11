@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { formatMessage } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
+import { PROMPT_CATEGORIES } from "@/lib/minellion-record";
 
 type Strings = Record<string, string>;
 
@@ -39,6 +41,11 @@ export function ContactForm({ t }: { t: Strings }) {
       const data = (await res.json()) as { sent?: boolean };
       if (!data.sent) throw new Error("not-stored");
       setState("sent");
+      /* A report about a day's answer (a link from a row) is the plan's answer_report event. */
+      const q = new URLSearchParams(window.location.search);
+      const date = q.get("date");
+      const prompt = q.get("prompt");
+      if (date && prompt) track("answer_report", { date, prompt_no: PROMPT_CATEGORIES.indexOf(prompt as never) + 1 });
       setMessage("");
       form.reset();
     } catch {

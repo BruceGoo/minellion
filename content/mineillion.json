@@ -1,0 +1,44 @@
+{
+  "title": "Mineillion Is Minellion: The Common Misspelling",
+  "description": "Mineillion is a common misspelling of Minellion, the Minecraft daily guessing game. Today's Minellion answers and the answer archive are here, under the game's real name.",
+  "h1": "Mineillion Is Minellion",
+  "heroText": "The game is spelled Minellion. Mineillion, with the double i, is the most common misspelling, and it is how many players first search for today's answers.",
+  "ctas": [
+    { "label": "See today's Minellion answers", "href": "/" }
+  ],
+  "sections": [
+    {
+      "id": "the-real-spelling",
+      "title": "The real spelling",
+      "body": "Minellion is the Minecraft edition of the Krillion daily guessing game: seven typed prompts a day, scored by how many players gave the same answer, with the rarest marked One in a Minellion.",
+      "items": [
+        { "title": "Minellion", "body": "The game's own spelling, used on its official site and by the r/Krillion community." },
+        { "title": "Mineillion", "body": "The same game, misspelled. Pages written for it lead to the same answers." },
+        { "title": "Mineillion answers", "body": "Today's Daily answers are on the home page, collapsed until you tap a prompt, with the tier and blocks for each." }
+      ]
+    },
+    {
+      "id": "other-spellings",
+      "title": "Other spellings that lead here",
+      "body": "Minelion, Minillion and Minelllion are other spellings players use for the same game. None is a separate game; all of them mean the Minecraft Krillion.",
+      "items": [
+        { "title": "The Daily", "body": "The same seven prompts for every player on a UTC date, reset at UTC midnight." },
+        { "title": "The archive", "body": "Every recorded day's answers, by date, for players who missed a day or want to check an earlier one." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Mineillion a different game from Minellion?",
+      "answer": "No. It is the same game, the Minecraft daily guessing game in the Krillion family, spelled with one i too many."
+    },
+    {
+      "question": "What are the Mineillion answers today?",
+      "answer": "They are the Minellion Daily answers: seven prompts with their recorded answers, on the home page under the game's real spelling."
+    },
+    {
+      "question": "Why does the misspelling exist?",
+      "answer": "The name joins Minecraft's mine with Krillion's ending, and many players naturally write it as mineillion. Search engines treat the two as the same game."
+    }
+  ]
+}

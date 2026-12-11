@@ -8,6 +8,9 @@ import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
 import PricingPage from "./PricingPage";
+import AnswersIndexPage from "./AnswersIndexPage";
+import AnswerDayPage from "./AnswerDayPage";
+import { archiveDates } from "@/lib/minellion-archive";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -20,6 +23,7 @@ export type NativeRouteProps = {
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  ...Object.fromEntries(archiveDates().map((date) => [`/answers/${date}/`, AnswerDayPage])),
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": LegalPage,
@@ -27,5 +31,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,
+  "/answers/": AnswersIndexPage,
+  "/unlimited/": LegalPage,
+  "/infinite/": LegalPage,
+  "/vs-krillion/": LegalPage,
+  "/mineillion/": LegalPage,
 };
 

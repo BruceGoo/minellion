@@ -1,4 +1,5 @@
 import rawSiteConfig from "./site-config.json";
+import { archiveDates } from "@/lib/minellion-archive";
 
 export type Route = {
   path: string;
@@ -204,6 +205,46 @@ export type SiteConfig = {
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
+
+// Pages that follow the archive: one answer page per recorded UTC date, the
+// archive index and the search-variant pages. Each is a full route with its
+// own content file; a new record file adds its page by itself.
+const archiveBase = rawSiteConfig.routes.find((r) => r.path === "/answers/") ?? rawSiteConfig.routes.find((r) => r.path === "/contact/");
+const topicBase = rawSiteConfig.routes.find((r) => r.path === "/contact/");
+function extraRoute(base: Record<string, unknown>, fields: Record<string, unknown>): Route {
+  return { ...(base as object), ...fields } as unknown as Route;
+}
+function topicRoute(fields: Record<string, unknown>): Route {
+  return extraRoute(topicBase as Record<string, unknown>, { routeArchetype: "article_guide", indexPolicy: "index", ...fields });
+}
+const topicRoutes: Route[] = [
+  topicRoute({ path: "/answers/", contentKey: "answers", title: "Minellion Answers Archive: every recorded day", description: "Every day of Minellion answers recorded so far, newest first. Open a date to see the 7 prompts, the answers and the blocks each dug.", h1: "Minellion Answers Archive", navLabel: "Answer Archive", canonical: "/answers/" }),
+  topicRoute({ path: "/unlimited/", contentKey: "unlimited", title: "Minellion Unlimited: what it is and how it differs from Daily", description: "Minellion Unlimited gives 7 more prompts and can be replayed. This page explains the mode, how its answers differ from the Daily and where today's Daily answers are.", h1: "Minellion Unlimited", navLabel: "Minellion Unlimited", canonical: "/unlimited/" }),
+  topicRoute({ path: "/infinite/", contentKey: "infinite", title: "Minellion Infinite: the other name for Unlimited mode", description: "Minellion Infinite is the name players search for Unlimited mode: 7 new prompts, replayable. What the mode gives, and why this site records the Daily answers.", h1: "Minellion Infinite", navLabel: "Minellion Infinite", canonical: "/infinite/" }),
+  topicRoute({ path: "/vs-krillion/", contentKey: "vs-krillion", title: "Minellion vs Krillion: the differences that matter", description: "Minellion against Krillion, side by side: the format, the prompts, the scoring and what each game asks you to type. A table of the real differences.", h1: "Minellion vs Krillion", navLabel: "Minellion vs Krillion", canonical: "/vs-krillion/" }),
+  topicRoute({ path: "/mineillion/", contentKey: "mineillion", title: "Mineillion? The game is spelled Minellion", description: "Mineillion is a common misspelling of Minellion, the Minecraft version of Krillion. Today's answers for the game you were looking for are here.", h1: "Mineillion is Minellion", navLabel: "Mineillion spelling", canonical: "/mineillion/" }),
+];
+const existingPaths = new Set(rawSiteConfig.routes.map((r) => r.path));
+const addedRoutes = [
+  ...topicRoutes,
+  ...archiveDates().map((date) =>
+    extraRoute(archiveBase as Record<string, unknown>, {
+      path: `/answers/${date}/`,
+      contentKey: `answers-${date}`,
+      title: `Minellion Answers for ${date}: all 7 prompts`,
+      description: `The recorded Minellion answers for ${date}: all 7 prompts, each answer with its tier and the blocks dug, collapsed until you tap.`,
+      h1: `Minellion answers for ${date}`,
+      navLabel: date,
+      canonical: `/answers/${date}/`,
+      routeArchetype: "article_guide",
+      indexPolicy: "index",
+      index: true,
+      lastModified: date,
+    }),
+  ),
+].filter((r) => !existingPaths.has(r.path));
+siteConfig.routes = [...siteConfig.routes, ...addedRoutes];
+siteConfig.nav = [...siteConfig.nav, { label: "Archive", href: "/answers/" }];
 
 // Route paths are compared after normalization. The catch-all segment array
 // never carries a trailing slash, while route contracts frequently do

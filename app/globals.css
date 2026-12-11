@@ -216,3 +216,7 @@ main h1 { font-size: var(--text-display, clamp(2.4rem, 5vw, 3.6rem)); }
 .ss-plan[data-featured] { box-shadow: none; }
 .dig-table-wrap { overflow-x: auto; }
 .dig-table-wrap th, .dig-table-wrap td { white-space: nowrap; }
+.archive-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2, 8px); }
+.archive-day-link, .archive-links a { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius, 8px); text-decoration: none; font-weight: 600; }
+.archive-day-link:hover, .archive-links a:hover { border-color: var(--text); }
+.archive-links { padding-left: 1.1em; display: grid; gap: 0.5em; }

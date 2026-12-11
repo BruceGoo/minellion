@@ -6,424 +6,309 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Minellion Answer Today: answers for all 7 prompts",
-    "description": "Today's Minellion answers for all 7 prompts, collapsed by default. Tap a prompt to see the deepest recorded answers and the blocks each dug. Free, no sign-in.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Today's Answers",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f9c8c964ee976e56a1e1a332f9c3fdc8a06de76df8552eadfb1c4ee9210329bb",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:046b26f5d35b9d3bb7e161983c28b967b08c82358141c7b63cb1efa3d642ce5a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Minellion Answer Today Contact: report a wrong answer",
-    "description": "Report a wrong answer or a missing record, or ask about a purchase or your data on Minellion Answer Today, through the form on this page.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dcace0ca19c854a6e08483b24248e44acf3f340a13b21defcee9b010577e86c7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:bf2ae1636a404cce0f6e1bcd7916b711f4d8f7cb9aac26da9a975937d3e2b2a3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy | Minellion Answer Today",
-    "description": "What Minellion Answer Today stores when you read today's prompts and answers, what the Remove Ads purchase keeps, and how to ask for your data to be deleted.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:44460326a61762a5c6e12c9834818654dde1225cda1829d202b6ccc233929d29",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use | Minellion Answer Today",
-    "description": "The rules for using Minellion Answer Today: an independent fan-made answers site, not affiliated with Mojang, Microsoft or the game's makers, with answers as recorded.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c2f4daa389f7325b4511a6186ac266b0075304834367c58b9e4f8fef2b9c4ade",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Minellion Answer Today Pricing",
-    "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "Minellion Answer Today Pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "65317544c85c609134b87ab86d547472cc4ea6de2d3dede2160c3fa1841e1cf5",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:92f6752b8ecb6525883d5d4d3e81c935f522203b58291a29be516afa0eb17dcf",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies | Minellion Answer Today",
-    "description": "Which cookies Minellion Answer Today sets, why they exist, how long they last, and how to remove them.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies | Minellion Answer Today",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:f7f94d842f4d0d75e2e05b0f09e4214aff0b72017f7f107b527b7e3349869127",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy | Minellion Answer Today",
-    "description": "How to request a refund for the Remove Ads purchase on Minellion Answer Today, what to include, and when a request cannot be accepted.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy | Minellion Answer Today",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c11d53aaa917b40e8cd17b8ce975698d73652a61cda6cbece09e27ddda432b5a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-11"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Minellion Answer Today: answers for all 7 prompts",
+      "description": "Today's Minellion answers for all 7 prompts, collapsed by default. Tap a prompt to see the deepest recorded answers and the blocks each dug. Free, no sign-in.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Today's Answers",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f9c8c964ee976e56a1e1a332f9c3fdc8a06de76df8552eadfb1c4ee9210329bb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:046b26f5d35b9d3bb7e161983c28b967b08c82358141c7b63cb1efa3d642ce5a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Minellion Answer Today Contact: report a wrong answer",
+      "description": "Report a wrong answer or a missing record, or ask about a purchase or your data on Minellion Answer Today, through the form on this page.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dcace0ca19c854a6e08483b24248e44acf3f340a13b21defcee9b010577e86c7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bf2ae1636a404cce0f6e1bcd7916b711f4d8f7cb9aac26da9a975937d3e2b2a3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy | Minellion Answer Today",
+      "description": "What Minellion Answer Today stores when you read today's prompts and answers, what the Remove Ads purchase keeps, and how to ask for your data to be deleted.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:44460326a61762a5c6e12c9834818654dde1225cda1829d202b6ccc233929d29",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use | Minellion Answer Today",
+      "description": "The rules for using Minellion Answer Today: an independent fan-made answers site, not affiliated with Mojang, Microsoft or the game's makers, with answers as recorded.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c2f4daa389f7325b4511a6186ac266b0075304834367c58b9e4f8fef2b9c4ade",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Minellion Answer Today Pricing",
+      "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "Minellion Answer Today Pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "65317544c85c609134b87ab86d547472cc4ea6de2d3dede2160c3fa1841e1cf5",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:92f6752b8ecb6525883d5d4d3e81c935f522203b58291a29be516afa0eb17dcf",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies | Minellion Answer Today",
+      "description": "Which cookies Minellion Answer Today sets, why they exist, how long they last, and how to remove them.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies | Minellion Answer Today",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:f7f94d842f4d0d75e2e05b0f09e4214aff0b72017f7f107b527b7e3349869127",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy | Minellion Answer Today",
+      "description": "How to request a refund for the Remove Ads purchase on Minellion Answer Today, what to include, and when a request cannot be accepted.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy | Minellion Answer Today",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c11d53aaa917b40e8cd17b8ce975698d73652a61cda6cbece09e27ddda432b5a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-11"
+    }
+  ],
   "nav": [
-  {
-    "label": "Today's Answers",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Today's Answers",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eef2f0",
-  "surface": "#ffffff",
-  "text": "#17252c",
-  "accent": "#1f7a34",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "7"
-  ],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1160,
-  "colors": {
     "background": "#eef2f0",
     "surface": "#ffffff",
     "text": "#17252c",
     "accent": "#1f7a34",
-    "secondary": "#1b6fa3",
-    "gradient": {
-      "angle": 150,
-      "from": "#d5e4d9",
-      "to": "#b0ceb8"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "7"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#eef2f0",
+      "surface": "#ffffff",
+      "text": "#17252c",
+      "accent": "#1f7a34",
+      "secondary": "#1b6fa3",
+      "gradient": {
+        "angle": 150,
+        "from": "#d5e4d9",
+        "to": "#b0ceb8"
+      },
+      "font": "'Atkinson Hyperlegible',system-ui,sans-serif",
+      "headingFont": "'Chakra Petch','Atkinson Hyperlegible',sans-serif"
     },
-    "font": "'Atkinson Hyperlegible',system-ui,sans-serif",
-    "headingFont": "'Chakra Petch','Atkinson Hyperlegible',sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "cards": "",
-    "faq": "",
-    "table": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "",
+      "cards": "",
+      "faq": "",
+      "table": ""
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.6,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Minellion Answer Today: open only the prompt you're stuck on.",
-    "lede": "Today's seven prompts, collapsed. Open one to see its deepest answers and the blocks each dug."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "todays-dig"
-      },
-      {
-        "type": "hero",
-        "source": "opening",
-        "emphasis": "lead"
-      },
-      {
-        "type": "prose",
-        "emphasis": "normal"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Minellion Answer Today: open only the prompt you're stuck on.",
+      "lede": "Today's seven prompts, collapsed. Open one to see its deepest answers and the blocks each dug."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
         {
           "type": "nav"
-        },
-        {
-          "type": "hero",
-          "source": "opening",
-          "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one white record card on the sky band: UTC date line, seven",
-          "capability": "todays-dig",
-          "motion": "an opened row's block rows arrive top-down in 300ms, each de"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "the heading, the paragraph and the two notes only; the tier",
-                  "source": "todays-answers"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "the six-tier depth ruler: one real table, each row with a de",
-                  "source": "todays-answers",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "five plain notes with a heading and one sentence, no icons,",
-                  "source": "about"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "the one photograph of the page, column width, 10px corners,"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one link in the tool's own verb, 'Reveal today's answers', t",
-          "source": "back-to-the-dig"
-        },
-        {
-          "type": "faq",
-          "variant": "question rows that open on click, one style site-wide"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
+          "emphasis": "lead",
+          "capability": "todays-dig"
         },
         {
           "type": "hero",
@@ -431,23 +316,11 @@
           "emphasis": "lead"
         },
         {
-          "type": "cards",
-          "variant": "two plan cards side by side: Free quieter with an outline ac",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "real table, ink header text, the Remove Ads column tinted",
-          "source": "compare",
-          "mobilePresentation": "cards"
-        },
-        {
           "type": "prose",
-          "source": "trust-line"
+          "emphasis": "normal"
         },
         {
-          "type": "faq",
-          "variant": "collapsed question rows, one style site-wide"
+          "type": "faq"
         },
         {
           "type": "footer"
@@ -455,454 +328,602 @@
       ]
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "one white record card on the sky band: UTC date line, seven",
+            "capability": "todays-dig",
+            "motion": "an opened row's block rows arrive top-down in 300ms, each de"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "the heading, the paragraph and the two notes only; the tier",
+                    "source": "todays-answers"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "the six-tier depth ruler: one real table, each row with a de",
+                    "source": "todays-answers",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "five plain notes with a heading and one sentence, no icons,",
+                    "source": "about"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the one photograph of the page, column width, 10px corners,"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one link in the tool's own verb, 'Reveal today's answers', t",
+            "source": "back-to-the-dig"
+          },
+          {
+            "type": "faq",
+            "variant": "question rows that open on click, one style site-wide"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "source": "opening",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "two plan cards side by side: Free quieter with an outline ac",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "real table, ink header text, the Remove Ads column tinted",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust-line"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed question rows, one style site-wide"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "source": "opening",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "one white card with two fields and a Send button; the status",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "placeholder": "you@example.com",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "What happened",
+                        "name": "message",
+                        "placeholder": "Date, prompt, the name you typed and the depth you expected",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "four plain notes, heading and one sentence, no icons",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "not-here"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact message",
+      "summary": "Trims and tidies the visitor's message and hands it to the site's contact form (data-shipsite-contact), whose status line says whether it was sent.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes only to the site's own contact address; nothing else is stored.",
+      "inputs": [
         {
-          "type": "nav"
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "placeholder": "you@example.com",
+          "required": true
         },
         {
-          "type": "row",
-          "children": [
+          "id": "message",
+          "kind": "text",
+          "label": "What happened",
+          "placeholder": "Date, prompt, the name you typed and the depth you expected",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Message sent"
+        }
+      ],
+      "states": {
+        "idle": "Empty fields with visible edges and a Send button that is not ready until both a",
+        "working": "Send button shows 'Sending' in place",
+        "success": "Status line reads that the message was sent and the form clears",
+        "error": "Status line names the empty or invalid field",
+        "empty": "Nothing sent yet; no status line"
+      },
+      "validation": [
+        {
+          "id": "email-valid",
+          "rule": "email matches a name@domain shape",
+          "message": "Enter the email you want the reply sent to."
+        },
+        {
+          "id": "message-min",
+          "rule": "message has at least 10 characters after trimming",
+          "message": "Add the date, the prompt and what you expected, so the record can be checked."
+        }
+      ],
+      "limits": {},
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "todays-dig",
+      "title": "Today's dig",
+      "jtbd": "Shows today's seven Minellion prompts for the current UTC date and, when the visitor taps a prompt, reveals the deepest answers recorded for it with the blocks each dug, or says the record is not out yet.",
+      "inputs": [],
+      "output": {
+        "label": "Today's seven prompts",
+        "description": "The UTC date, then seven collapsed rows, each a button [data-prompt] with aria-expanded controlling its [data-prompt-panel]; an opened row shows the heading 'Recorded answers, deepest first' with one"
+      },
+      "acceptance": [
+        {
+          "id": "seven-collapsed",
+          "given": {},
+          "expect": [
             {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "source": "opening",
-                  "emphasis": "lead"
-                }
-              ]
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "assert-count",
+              "target": "[data-prompt]",
+              "min": 7,
+              "max": 7
             },
             {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "one white card with two fields and a Send button; the status",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "email",
-                      "placeholder": "you@example.com",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "What happened",
-                      "name": "message",
-                      "placeholder": "Date, prompt, the name you typed and the depth you expected",
-                      "required": true
-                    }
-                  ]
-                }
-              ]
+              "do": "assert-count",
+              "target": "[data-prompt][aria-expanded=true]",
+              "min": 0,
+              "max": 0
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-answer-row]",
+              "min": 0,
+              "max": 0
             }
           ]
         },
         {
-          "type": "cards",
-          "variant": "four plain notes, heading and one sentence, no icons",
-          "source": "what-to-write"
+          "id": "reveal-one",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Recorded answers"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-prompt]",
+              "nth": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-prompt]",
+              "attr": "aria-expanded",
+              "equals": "true",
+              "nth": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-prompt]",
+              "attr": "aria-expanded",
+              "equals": "false",
+              "nth": 1
+            }
+          ]
         },
         {
-          "type": "prose",
-          "source": "not-here"
-        },
-        {
-          "type": "footer"
+          "id": "close-again",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-prompt]",
+              "nth": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-prompt]",
+              "attr": "aria-expanded",
+              "equals": "true",
+              "nth": 0
+            },
+            {
+              "do": "click",
+              "target": "[data-prompt]",
+              "nth": 0
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-prompt]",
+              "attr": "aria-expanded",
+              "equals": "false",
+              "nth": 0
+            }
+          ]
         }
-      ]
-    }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Contact message",
-    "summary": "Trims and tidies the visitor's message and hands it to the site's contact form (data-shipsite-contact), whose status line says whether it was sent.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes only to the site's own contact address; nothing else is stored.",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "placeholder": "you@example.com",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "What happened",
-        "placeholder": "Date, prompt, the name you typed and the depth you expected",
-        "required": true
-      }
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The record is a static file shipped with the site; the visitor's taps never leave the browser."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Shows today's seven Minellion prompts for the current UTC date and, when the visitor taps a prompt, reveals the deepest answers recorded for it with the blocks each dug, or says the record is not out yet."
     ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Message sent"
-      }
-    ],
-    "states": {
-      "idle": "Empty fields with visible edges and a Send button that is not ready until both a",
-      "working": "Send button shows 'Sending' in place",
-      "success": "Status line reads that the message was sent and the form clears",
-      "error": "Status line names the empty or invalid field",
-      "empty": "Nothing sent yet; no status line"
-    },
-    "validation": [
-      {
-        "id": "email-valid",
-        "rule": "email matches a name@domain shape",
-        "message": "Enter the email you want the reply sent to."
-      },
-      {
-        "id": "message-min",
-        "rule": "message has at least 10 characters after trimming",
-        "message": "Add the date, the prompt and what you expected, so the record can be checked."
-      }
-    ],
-    "limits": {},
-    "telemetry": [
-      "contact-message-run"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "todays-dig",
-    "title": "Today's dig",
-    "jtbd": "Shows today's seven Minellion prompts for the current UTC date and, when the visitor taps a prompt, reveals the deepest answers recorded for it with the blocks each dug, or says the record is not out yet.",
-    "inputs": [],
-    "output": {
-      "label": "Today's seven prompts",
-      "description": "The UTC date, then seven collapsed rows, each a button [data-prompt] with aria-expanded controlling its [data-prompt-panel]; an opened row shows the heading 'Recorded answers, deepest first' with one"
-    },
-    "acceptance": [
-      {
-        "id": "seven-collapsed",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "assert-count",
-            "target": "[data-prompt]",
-            "min": 7,
-            "max": 7
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-prompt][aria-expanded=true]",
-            "min": 0,
-            "max": 0
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-answer-row]",
-            "min": 0,
-            "max": 0
-          }
-        ]
-      },
-      {
-        "id": "reveal-one",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Recorded answers"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-prompt]",
-            "nth": 0
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-prompt]",
-            "attr": "aria-expanded",
-            "equals": "true",
-            "nth": 0
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-prompt]",
-            "attr": "aria-expanded",
-            "equals": "false",
-            "nth": 1
-          }
-        ]
-      },
-      {
-        "id": "close-again",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "[data-prompt]",
-            "nth": 0
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-prompt]",
-            "attr": "aria-expanded",
-            "equals": "true",
-            "nth": 0
-          },
-          {
-            "do": "click",
-            "target": "[data-prompt]",
-            "nth": 0
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-prompt]",
-            "attr": "aria-expanded",
-            "equals": "false",
-            "nth": 0
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The record is a static file shipped with the site; the visitor's taps never leave the browser."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Shows today's seven Minellion prompts for the current UTC date and, when the visitor taps a prompt, reveals the deepest answers recorded for it with the blocks each dug, or says the record is not out yet."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "analyticsTags": {},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "1f761bb1b4a6717575fd78fc28c32c8d4f881575447bba2b1877856ffeffb931",
   "assetPlan": [
-  {
-    "path": "/images/copying-the-results-screen.png",
-    "subject": "A hand writing notes in a notebook beside a laptop screen",
-    "purpose": "",
-    "alt": "A hand writing notes in a notebook next to an open laptop",
-    "source": "https://images.pexels.com/photos/6953966/pexels-photo-6953966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-taking-notes-in-notebook-while-using-laptop-6953966/",
-    "license": "pexels-license",
-    "attribution": "George Milton via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "about",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set at the column's width beside the five notes, 10px corners, no frame; its credit in one small line under it",
-    "caption": "A hand copying from a screen into a notebook, the way each day's record is made."
-  },
-  {
-    "path": "/images/entities/tier-one-in-a-minellion.svg",
-    "subject": "One in a Minellion",
-    "purpose": "",
-    "alt": "One in a Minellion",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-one-in-a-minellion",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-mythic.svg",
-    "subject": "Mythic",
-    "purpose": "",
-    "alt": "Mythic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-mythic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-legendary.svg",
-    "subject": "Legendary",
-    "purpose": "",
-    "alt": "Legendary",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-legendary",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-rare.svg",
-    "subject": "Rare",
-    "purpose": "",
-    "alt": "Rare",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-rare",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-uncommon.svg",
-    "subject": "Uncommon",
-    "purpose": "",
-    "alt": "Uncommon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-uncommon",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-basic.svg",
-    "subject": "Basic",
-    "purpose": "",
-    "alt": "Basic",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-basic",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/advertising.svg",
-    "subject": "Advertising",
-    "purpose": "",
-    "alt": "Advertising",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Advertising",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/copying-the-results-screen.png",
+      "subject": "A hand writing notes in a notebook beside a laptop screen",
+      "purpose": "",
+      "alt": "A hand writing notes in a notebook next to an open laptop",
+      "source": "https://images.pexels.com/photos/6953966/pexels-photo-6953966.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-taking-notes-in-notebook-while-using-laptop-6953966/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "about",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set at the column's width beside the five notes, 10px corners, no frame; its credit in one small line under it",
+      "caption": "A hand copying from a screen into a notebook, the way each day's record is made."
+    },
+    {
+      "path": "/images/entities/tier-one-in-a-minellion.svg",
+      "subject": "One in a Minellion",
+      "purpose": "",
+      "alt": "One in a Minellion",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-one-in-a-minellion",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-mythic.svg",
+      "subject": "Mythic",
+      "purpose": "",
+      "alt": "Mythic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-mythic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-legendary.svg",
+      "subject": "Legendary",
+      "purpose": "",
+      "alt": "Legendary",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-legendary",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-rare.svg",
+      "subject": "Rare",
+      "purpose": "",
+      "alt": "Rare",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-rare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-uncommon.svg",
+      "subject": "Uncommon",
+      "purpose": "",
+      "alt": "Uncommon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-uncommon",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-basic.svg",
+      "subject": "Basic",
+      "purpose": "",
+      "alt": "Basic",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-basic",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/advertising.svg",
+      "subject": "Advertising",
+      "purpose": "",
+      "alt": "Advertising",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Advertising",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#EEF2F0;--surface:#FFFFFF;--surface-alt:#E3E9E7;--text:#17252C;--muted:#4A5A62;--accent:#1F7A34;--on-accent:#FFFFFF;--secondary:#1B6FA3;--sky:#79BDE8;--line:#9FB0B6;--radius:10px;--radius-control:8px;color-scheme:light}\nhtml{background:var(--background)}\nbody{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--text);font-size:17px;line-height:1.6;background:var(--background)}\nh1,h2,h3,.ss-wordmark{font-family:'Chakra Petch','Atkinson Hyperlegible',sans-serif;font-weight:600;line-height:1.15;letter-spacing:0;text-wrap:balance}\np,li,dd{text-wrap:pretty}\na{color:var(--secondary);text-decoration-thickness:1.5px;text-underline-offset:2px}\na:hover{color:var(--text)}\n:focus-visible{outline:3px solid var(--secondary);outline-offset:3px;border-radius:4px}\n.ss-header{background:var(--sky);color:var(--text)}\n.ss-header a{color:var(--text);text-decoration:none}\n.ss-header a:hover{text-decoration:underline;text-decoration-thickness:2px}\n.sky-band{background:var(--sky);color:var(--text);border-bottom:8px solid var(--accent)}\n.sky-band a{color:var(--text)}\nbutton,.button,[data-cta=primary]{font-family:inherit;font-weight:700;border-radius:var(--radius-control);min-height:44px;border:1.5px solid var(--text);background:var(--surface);color:var(--text);cursor:pointer;transition:background-color 150ms ease-out,color 150ms ease-out}\nbutton:hover,.button:hover{background:var(--surface-alt)}\nbutton:active,.button:active{background:var(--line)}\nbutton[aria-disabled=true],.button[aria-disabled=true]{border-color:var(--muted);color:var(--muted);background:var(--surface-alt);cursor:not-allowed}\n[data-cta=primary],.ss-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);text-decoration:none;padding:0 20px}\n[data-cta=primary]:hover,.ss-primary:hover{background:#18622A;color:var(--on-accent)}\n[data-cta=primary]:active,.ss-primary:active{background:#124E21}\n.ss-primary[aria-disabled=true]{background:var(--surface-alt);color:var(--muted);border-color:var(--muted)}\n.shaft-row{border:1.5px solid var(--line);background:var(--surface)}\n.shaft-row:hover{background:var(--surface-alt);border-color:var(--text)}\n.shaft-row:active{background:var(--line)}\n.shaft-row[aria-expanded=true]{border-color:var(--text);box-shadow:inset 6px 0 0 var(--accent)}\n.shaft-row:disabled{border-color:var(--muted);color:var(--muted);background:var(--surface-alt)}\n.depth-track{background:var(--surface-alt);border-radius:3px;overflow:hidden}\n.depth-fill{background:var(--accent);transition:width 300ms cubic-bezier(0.3,0,0.2,1)}\n.tier-stone{background:#8C9AA0}.tier-slate{background:var(--secondary)}.tier-deep{background:#124E21}\ninput,textarea,select{font-family:inherit;font-size:17px;color:var(--text);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-control);min-height:48px}\nselect{appearance:none}\ninput:hover,textarea:hover,select:hover{border-color:var(--text)}\ninput:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--secondary)}\ninput:disabled,textarea:disabled,select:disabled{border-color:var(--muted);color:var(--muted);background:var(--surface-alt)}\n.panel-in{animation:panel-in 300ms cubic-bezier(0.3,0,0.2,1) both}\n@keyframes panel-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "todays-dig"
+    "executableCapabilityIds": [
+      "contact-message",
+      "todays-dig"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap"],
   "ogImage": "/images/copying-the-results-screen.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "Today's Answers",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Today's Answers",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Minellion Answer Today is an independent fan-made site run by its owner. It is not made by Mojang or Microsoft and is not affiliated with the people who run the game. Answers are copied by hand from each day's results screen and may be corrected through the contact page.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Minellion Answer Today is an independent fan-made site run by its owner. It is not made by Mojang or Microsoft and is not affiliated with the people who run the game. Answers are copied by hand from each day's results screen and may be corrected through the contact page."
 }

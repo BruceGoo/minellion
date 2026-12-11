@@ -313,5 +313,57 @@ export async function handleApiRequest(request, env) {
     return json({ sent: true });
   }
 
+  // ---- events ----
+  // The site's event record (owner-accounts.md, Events): anonymous counts, one
+  // row per event. checkout and purchase are written by the payment flow only.
+  if (path === "/api/_site/events" && method === "POST") {
+    const allowed = ["page_view", "task_start", "task_complete", "export", "archive_open", "answer_report", "checkout", "purchase"];
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "invalid_json" }, 400);
+    }
+    const name = String(body?.name ?? "");
+    if (!allowed.includes(name)) return json({ error: "unknown_event" }, 400);
+    const path0 = String(body?.path ?? "/").slice(0, 512) || "/";
+    // Properties are counts and flags only: a string is cut, anything nested or long is dropped.
+    const rawProps = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+    const props = {};
+    let size = 0;
+    for (const [k, v] of Object.entries(rawProps).slice(0, 20)) {
+      const val = typeof v === "number" || typeof v === "boolean" ? v : typeof v === "string" ? v.slice(0, 64) : null;
+      if (val === null || !/^[a-z_]{1,40}$/i.test(k)) continue;
+      props[k] = val;
+      size += k.length + String(val).length;
+      if (size > 1000) break;
+    }
+    const id = `evt_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    const occurred = nowSeconds();
+    if (db) {
+      if (await rateLimited(db, "events", clientIp(request), 120, 60)) return json({ error: "rate_limited" }, 429);
+      try {
+        await db.prepare("INSERT INTO shipsite_events(id, name, path, props, occurred_at) VALUES(?, ?, ?, ?, ?)").bind(id, name, path0, JSON.stringify(props), occurred).run();
+      } catch {
+        // A database that is bound but has no shipsite_events table yet (a local run before
+        // its migrations) never turns the visit's measurement into an error.
+        return json({ ok: true, stored: false });
+      }
+      return json({ ok: true });
+    }
+    // No D1 on this Worker (the account is at its free D1 limit): the same row is kept
+    // as one small object per day under events/ in the R2 bucket CONTACT_STORE.
+    const store = env.CONTACT_STORE;
+    // With no store bound at all (a local run) the count is dropped, never an error: a
+    // visit's own measurement must not fail the action it measures.
+    if (!store) return json({ ok: true, stored: false });
+    try {
+      await store.put(`events/${new Date(occurred * 1000).toISOString().slice(0, 10)}/${id}.json`, JSON.stringify({ id, name, path: path0, props, occurred_at: occurred }), { customMetadata: { name } });
+    } catch {
+      return json({ ok: true, stored: false });
+    }
+    return json({ ok: true });
+  }
+
   return json({ error: "not_found" }, 404);
 }

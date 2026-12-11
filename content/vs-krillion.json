@@ -1,0 +1,73 @@
+{
+  "title": "Minellion vs Krillion: What Changes in the Minecraft Version",
+  "description": "Minellion is the Minecraft edition of Krillion: same seven typed prompts and rarity tiers, with blocks, mobs and biomes in place of the original answers. A side-by-side comparison.",
+  "h1": "Minellion vs Krillion",
+  "heroText": "Minellion is the Minecraft edition of Krillion. The rules are the ones Krillion established, and every answer is a Minecraft name instead.",
+  "ctas": [
+    {
+      "label": "See today's Minellion answers",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "same-game",
+      "title": "The same game underneath",
+      "body": "Both games deal seven open prompts. Each is typed, each is scored by how many players gave the same answer, and the rarest correct answers are marked One in a Minellion in Minellion and by the matching top tier in Krillion.",
+      "items": [
+        {
+          "title": "Seven prompts",
+          "body": "A block, a mob, an item, a biome, a structure, a tool and an enchantment in Minellion; seven prompts from its own subject in Krillion."
+        },
+        {
+          "title": "Six tiers",
+          "body": "Basic 5 to 7 blocks, Uncommon 8 to 11, Rare 12 to 15, Legendary 16 to 19, Mythic 20 to 25, and One in a Minellion at 30, copied from the official rules."
+        },
+        {
+          "title": "A Daily and an endless mode",
+          "body": "Each game has a Daily that is the same for everyone on a UTC date, and a repeatable mode with a fresh set each round."
+        }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "title": "What changes",
+      "body": "The subject is the whole difference: in Minellion every prompt is answered with a Minecraft name, so knowing the game's blocks, mobs and biomes is what makes an answer rare.",
+      "items": [
+        {
+          "title": "The answers",
+          "body": "Minellion prompts ask for Minecraft things, and the rare answers are the ones few other players thought of."
+        },
+        {
+          "title": "The archive",
+          "body": "The official Minellion site keeps no archive of the Daily answers, so this site records each day's seven by date."
+        }
+      ]
+    },
+    {
+      "id": "one-template-many-themes",
+      "title": "One template, many themes",
+      "body": "Krillion's own site already hangs four games of the same family on it: NBA Krillion, Minecraft Krillion, Kabloom and Night Manifest. The play does not change between them, only the subject the answers are typed from.",
+      "items": [
+        "What carries over",
+        "Seven open prompts a day, answers scored by how many players matched them, rarity tiers and points per prompt.",
+        "What gets replaced",
+        "The game, its answer list and its archive. Once this record runs well for Minellion, the same pages and the same daily routine can serve the next theme of the family instead of starting over."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Minellion made by the makers of Krillion?",
+      "answer": "Minellion is a Minecraft-themed edition in the Krillion family of daily guessing games. This site is an unofficial fan site and is not affiliated with Mojang, Microsoft or the game's makers."
+    },
+    {
+      "question": "Are the answers the same in both games?",
+      "answer": "No. Minellion answers are Minecraft names. The prompts, the scoring and the rarity tiers follow the same rules."
+    },
+    {
+      "question": "Where are today's Minellion answers?",
+      "answer": "On the home page, collapsed by default so nothing is spoiled, with the rarity tier and blocks for each answer. Earlier days are in the answer archive."
+    }
+  ]
+}
