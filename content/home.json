@@ -14,7 +14,7 @@
     {
       "id": "todays-answers",
       "title": "Today's seven prompts",
-      "body": "The tool above lists the seven Daily prompts in the order the game asks them. Every row is collapsed when the page loads, so you can check one answer without seeing the rest. Tap a prompt to open it: the accepted answers appear deepest first, each with its block count and tier name. Open a second prompt and the first closes; press the same one again to fold it back. Under the date, a countdown shows the time left until 00:00 UTC, when the next Daily begins. The rows here stay collapsed as well.",
+      "body": "The tool above lists the seven Daily prompts in the order the game asks them. Every row is collapsed when the page loads, so you can check one answer without seeing the rest. Tap a prompt to open it: the accepted answers appear deepest first, each with its block count and tier name. Open a second prompt and the first closes; press the same one again to fold it back. Under the date, a countdown shows the time left until 00:00 UTC, when the next Daily begins. The rows here stay collapsed as well. To see why an answer earns its blocks, read [how does Minellion scoring work](/how-scoring-works/).",
       "items": [
         {
           "title": "Collapsed until you tap",
@@ -162,7 +162,7 @@
     },
     {
       "question": "What do the tiers mean?",
-      "answer": "They are the game's own reward ladder, by blocks earned: One in a Minellion 30, Mythic 20 to 25, Legendary 16 to 19, Rare 12 to 15, Uncommon 8 to 11, Basic 5 to 7. Each opened answer shows its tier and block count beside its name."
+      "answer": "They are the game's own reward ladder, by blocks earned: One in a Minellion 30, Mythic 20 to 25, Legendary 16 to 19, Rare 12 to 15, Uncommon 8 to 11, Basic 5 to 7. Each opened answer shows its tier and block count beside its name. For the full rule, see [how does Minellion scoring work](/how-scoring-works/)."
     },
     {
       "question": "Why is an answer marked not out yet?",
