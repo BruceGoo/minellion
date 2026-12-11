@@ -1,6 +1,6 @@
 {
   "title": "Minellion Answer Today Pricing",
-  "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
+  "description": "Remove ads from Minellion Answer Today with one payment of $5. The answers stay free; this page shows the one plan and what it changes: advertising removed on this site.",
   "h1": "Minellion Answer Today Pricing",
   "heroText": "The plans on this page are for players who check the daily dig every day and would rather read the answers without advertising. Everything else is free.",
   "ctas": [
@@ -22,7 +22,7 @@
         },
         {
           "title": "Remove Ads",
-          "body": "$5, paid once. Removes the advertising from every answer page. For players who check the daily dig and want the answers with nothing between them."
+          "body": "$5, paid once. Removes the advertising from every answer page. For players who check the daily dig and want the answers with nothing between them. Nothing renews, so there is nothing to cancel; a refund follows the refund policy."
         }
       ]
     },
@@ -65,7 +65,17 @@
     {
       "id": "trust-line",
       "title": "Before you pay",
-      "body": "Checkout is handled by Stripe, a mainstream payment provider. Your card details go to Stripe, not to this site."
+      "body": "Sales are not open yet. When they are, checkout is handled by Stripe, a mainstream payment provider, and your card details go to Stripe, not to this site.",
+      "items": [
+        {
+          "title": "Refund",
+          "body": "A refund goes back to the same payment method when the payment reference matches a purchase; the full rules are on the [refund policy](/refund/)."
+        },
+        {
+          "title": "Cancel",
+          "body": "Nothing to cancel: the payment is made once and nothing renews."
+        }
+      ]
     }
   ],
   "faq": [

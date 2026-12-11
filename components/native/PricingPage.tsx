@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Plans, PlanCard, Faq, Points, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
+import { recentResults } from "@/lib/recent-results";
 
 /** Pricing: the one paid plan beside the free one, what separates them, then the questions. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
@@ -14,6 +15,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const forSale = config.publicSalesAllowed !== false;
   const onSale = config.publicSalesAllowed === true;
   const faq = content.faq ?? [];
+  const week = recentResults();
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
@@ -54,6 +56,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         ) : null}
         {rest.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+            {s.id === "trust-line" && week ? (
+              <p className="pricing-quiet">
+                This week: {week.count} recorded answers over {week.days} {week.days === 1 ? "day" : "days"}, up to {week.until}. Counted from this site&apos;s own archive.
+              </p>
+            ) : null}
             {s.items?.length ? <ul className="legal-list">{s.items.map((it) => <li key={it.title ?? it.body}>{it.title ? <><strong>{inline(it.title)}</strong> {inline(it.body ?? "")}</> : inline(it.body ?? "")}</li>)}</ul> : null}
           </Section>
         ))}

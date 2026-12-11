@@ -132,7 +132,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Minellion Answer Today Pricing",
-      "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
+      "description": "Remove ads from Minellion Answer Today with one payment of $5. The answers stay free; this page shows the one plan and what it changes: advertising removed on this site.",
       "index": false,
       "canonical": "/pricing/",
       "navLabel": "Minellion Answer Today Pricing",
@@ -707,7 +707,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "analyticsTags": {},
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false

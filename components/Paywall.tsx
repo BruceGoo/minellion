@@ -319,13 +319,13 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
 
 // ---- LimitCard ----
 
-/** The free allowance beside the paid one: paid null is unlimited. */
-export type PlanAllowance = { free: number; paid: number | null; unit: string };
+/** The free allowance beside the paid one: both are finite, stated numbers. */
+export type PlanAllowance = { free: number; paid: number; unit: string };
 
-/** Whether an allowance pair is real: a free allowance above 0, and a paid one that is larger (or unlimited). */
+/** Whether an allowance pair is real: a free allowance above 0, and a larger finite paid one. */
 export function allowanceIsComparable(pair: PlanAllowance | null | undefined): pair is PlanAllowance {
   if (!pair || !positive(pair.free)) return false;
-  return pair.paid === null || (positive(pair.paid) && pair.paid > pair.free);
+  return positive(pair.paid) && pair.paid > pair.free;
 }
 
 /** An amount in its unit: an Intl unit (megabyte, minute, second, …) in the page's language, else the number and the unit as given. */
@@ -345,8 +345,6 @@ export type LimitCardProps = Marks & {
   /** The two rows' names: "Free" and "Studio". */
   freeLabel: string;
   paidLabel: string;
-  /** The words for an unlimited paid allowance; required when limit.paid is null. */
-  unlimitedLabel?: string;
   /** The free path that still works ("Trim it to 20 MB and blend for free"), one secondary line. */
   workaround?: string | null;
   lang?: string;
@@ -355,11 +353,10 @@ export type LimitCardProps = Marks & {
   id?: string;
 };
 
-export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
+export function LimitCard({ offer, title, limit, freeLabel, paidLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
-  if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));
   return (
     <div id={id} role="group" aria-labelledby={titleId} {...cardMarks("limit", offer, marks)} style={look.card}>
@@ -371,7 +368,7 @@ export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimited
         </div>
         <div style={look.fact}>
           <dt style={look.factName}>{paidLabel}</dt>
-          <dd style={look.factValue}>{limit.paid === null ? unlimitedLabel : say(limit.paid)}</dd>
+          <dd style={look.factValue}>{say(limit.paid)}</dd>
         </div>
       </dl>
       <Checkout moment="limit" offer={offer} marks={marks} />
