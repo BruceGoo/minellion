@@ -149,7 +149,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                   type="button"
                   className="shaft-row"
                   data-prompt
-                  data-jtbd-action="reveal-prompt"
+                  data-jtbd-action={i === 0 ? "reveal-prompt" : undefined}
                   data-prompt-index={i}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
