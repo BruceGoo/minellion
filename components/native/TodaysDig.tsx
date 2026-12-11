@@ -108,6 +108,10 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
 
   const pickDay = async (date: string) => {
     setOpen(null);
+    if (shownDate === date) {
+      setShown(null);
+      return;
+    }
     const record = cleanRecord(await fetchJson(`/records/${date}.json`), date);
     if (record) {
       setShown(date);

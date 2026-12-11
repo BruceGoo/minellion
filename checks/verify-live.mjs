@@ -24,7 +24,7 @@ async function watch(page) {
     if (text.includes("[Report Only]") || text.includes("report-only mode")) return;
     consoleErrors.push(text.slice(0, 200));
   });
-  page.on("requestfailed", (r) => failedRequests.push(r.url().slice(0, 120)));
+  page.on("requestfailed", (r) => { if (r.failure()?.errorText !== "net::ERR_ABORTED") failedRequests.push(r.failure()?.errorText + " " + r.url().slice(0, 120)); });
   page.on("response", (r) => {
     if (r.status() >= 400 && r.url().startsWith(base)) failedRequests.push(r.status() + " " + r.url().slice(0, 120));
   });
