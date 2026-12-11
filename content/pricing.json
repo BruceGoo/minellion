@@ -1,0 +1,76 @@
+{
+  "title": "Minellion Answer Today Pricing",
+  "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
+  "h1": "Minellion Answer Today Pricing",
+  "heroText": "The plans on this page are for players who check the daily dig every day and would rather read the answers without advertising. Everything else is free.",
+  "ctas": [
+    {
+      "label": "Remove ads",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "remove-ads",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "There are two ways to use the site. Pick the one that fits how often you dig.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Every prompt and answer of the day, from Mythic to Basic, with ads on the page."
+        },
+        {
+          "title": "Remove Ads",
+          "body": "$5, paid once. Removes the advertising; usage per month has no stated cap. For players who check the daily dig and want the answers with nothing between them."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The table shows every difference between the two. Nothing else changes.",
+      "table": {
+        "caption": "Free against Remove Ads",
+        "columns": [
+          "Free",
+          "Remove Ads"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Advertising",
+              "Shown on every page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust-line",
+      "title": "Before you pay",
+      "body": "Checkout is handled by Stripe, a mainstream payment provider. Your card details go to Stripe, not to this site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Remove Ads a subscription?",
+      "answer": "No. It is a one-time payment with no monthly or yearly billing. Nothing renews and nothing is charged later."
+    },
+    {
+      "question": "What happens when I pay?",
+      "answer": "Advertising is removed from this site for the browser you used at checkout. The prompts and answers do not change: you still get the same seven daily prompts, reset at 00:00 UTC."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Requests are handled as the refund policy describes. Write through the contact form with your payment reference and the date of purchase."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

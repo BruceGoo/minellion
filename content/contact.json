@@ -1,0 +1,66 @@
+{
+  "title": "Minellion Answer Today Contact: report a wrong answer",
+  "description": "Report a wrong answer or a missing record, or ask about a purchase or your data on Minellion Answer Today, through the form on this page.",
+  "h1": "Contact Minellion Answer Today",
+  "heroText": "Write through the form on this page. Every message is read in the order it arrives, and there is no fixed reply time.",
+  "ctas": [
+    {
+      "label": "Back to today's answers",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of message reach the right place here. Each one goes faster when it carries the details listed with it.",
+      "items": [
+        {
+          "title": "An answer that looks wrong",
+          "body": "Send the date, the prompt, the name you typed and the depth you expected. The record is then checked against that day's results screen."
+        },
+        {
+          "title": "A record that is not out",
+          "body": "Send the date and the prompt number. The record lands after the day's dig has been played, so a late one is worth a note."
+        },
+        {
+          "title": "A purchase",
+          "body": "Questions about Remove Ads go here with the email used at checkout, so the payment can be found."
+        },
+        {
+          "title": "Your data",
+          "body": "Ask what is held for an email address, or ask for it to be deleted, by writing from that address."
+        }
+      ]
+    },
+    {
+      "id": "not-here",
+      "title": "What this site cannot help with",
+      "body": "The game itself is run elsewhere, so some requests have another home.",
+      "items": [
+        {
+          "title": "Accounts and progress",
+          "body": "Sign-in, streaks, Potato Party and lost progress at the original site are handled there, not by this record of its answers."
+        },
+        {
+          "title": "Answers for other sites",
+          "body": "Sites that use the Minellion name with their own lists score differently, and no record of them is kept here."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Minellion Answer Today",
+    "description": "How to reach Minellion Answer Today and what to include in a message.",
+    "author": {
+      "@id": "https://site.example/#org"
+    },
+    "publisher": {
+      "@id": "https://site.example/#org"
+    },
+    "mainEntityOfPage": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,24 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+- 2026-12-11 · Minellion 答案数据的来源与更新方式：站长每天自己玩一局 Daily（7 题约 3 分钟）记下每题答案，并与 Reddit 的 r/Krillion、当日 YouTube 视频对照；不搬别人的题库，不爬游戏代码；页面标注「非官方粉丝站，与 Mojang / Microsoft 无关」。 — owner's words: "**答案怎么拿**：每天自己玩一次 Daily，7 题 3 分钟，记下每题答案；再去 Reddit 的 r/Krillion 和当日 YouTube 视频里对照。不要搬别人的题库，也不要爬它的游戏代码——页面标「非官方粉丝站，与 Mojang / Microsoft 无关」。" — why: 站长对答案数据管道的明确要求，之后每天更新答案的运行都要照此办理：答案可靠、站点独立，不侵权、不抓取游戏代码。 (from dijiang:turn_fa9d052694794d94ba76)
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-11 · Minellion 游戏真实存在：是「Minecraft 版的 Krillion」，每天 7 道开放题、每题 25 秒、打字作答（方块、生物、生物群系、工具）；Daily 按 UTC 日期全站同一套，Unlimited 可重复再给 7 题。官网自述没有当日答案存档。美国 Google 首页共 7 条结果：minellion.org、minellion.io、Reddit、wordleverse.net、beebom.com、craftm — why: 站长在 2026-12-11 提供了竞品调研，补上了此前调研缺失的「游戏是否存在」这一决定性事实；答案数据由站长每天自己玩一次 Daily 记录并与社区对照，不搬别人题库、不爬游戏代码。 (from dijiang:turn_fa9d052694794d94ba76)
+- 2026-12-11 · Minellion 每日答案查询站的三块核心功能：① 首页放当天 7 道题的答案，默认折叠、点开才看；② 按日期的历史答案存档（每天 7 题及答案，长期积累可被搜索）；③ 每题标注稀有度档位，六档为 One in a Minellion=30、Mythic=20~25、Legendary=16~19、Rare=12~15、Uncommon=8~11、Basic=5~7 块，照官方首页规则。明确不做：自己开发题库、计时器、多人房间。 — why: Owner's own definition of the site's scope and differentiation: none of the top 7 competitors has an answers page (official homepage states no daily answer archive), the archive is the edge over the two month-old competitor sites, and the rarity ladder comes f (from dijiang:turn_4a325bc866f848669b90)
+
+## Open issues
+- 2026-12-11 · 首页首屏渲染本轮没跑成：站长的 Cloudflare 浏览器当日额度用尽。设计文档与首页草稿已通过 check_design，但首屏没有截图验证。 — why: 下一次运行要先用 render_draft 看一眼首屏（三态：ready、revealed、not-out），再交给构建；本轮只能做源码自查。 (from run_5c94b62e-755-design)
+
+## Lessons
+- 2026-12-11 · 机器契约要写成多行、逐键换行的 JSON，不要挤成一行超长 JSON；上一轮因括号多一个导致整份契约读不出来。 — why: 单行超长契约一旦出错很难定位，校验器直接报「缺全部键」，白花一次检查。 (from run_5c94b62e-755-design)

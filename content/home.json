@@ -1,0 +1,233 @@
+{
+  "title": "Minellion Answer Today: answers for all 7 prompts",
+  "description": "Today's Minellion answers for all 7 prompts, collapsed by default. Tap a prompt to see the deepest recorded answers and the blocks each dug. Free, no sign-in.",
+  "h1": "Minellion Answer Today",
+  "heroText": "The seven prompts of today's daily dig are listed below, collapsed so nothing is spoiled. Tap one to see the deepest recorded answers and the blocks each dug. It is free and needs no sign-in.",
+  "ctas": [
+    {
+      "label": "Reveal today's answers",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Remove ads for $5",
+      "href": "/",
+      "primary": false,
+      "action": "checkout",
+      "product": "no-ads",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "todays-answers",
+      "title": "Today's seven prompts",
+      "body": "Each Minellion answer today is listed as the original site, [minellion.io](https://minellion.io/), scores it; other sites using the name keep their own lists, so their answers differ (read 11 Dec 2026). A dig starts at Y 64, and your score is the blocks dug by all seven answers.",
+      "items": [
+        {
+          "title": "Not out yet",
+          "body": "Until today's results screen has been copied, a prompt says its record is not out yet. A placeholder is never shown in its place."
+        },
+        {
+          "title": "The new day",
+          "body": "A new set of seven prompts starts at 00:00 UTC, and each answer's depth is the same for every player that day."
+        }
+      ],
+      "table": {
+        "caption": "What each tier name means, in blocks dug",
+        "columns": [
+          "Tier",
+          "Blocks dug"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One in a Minellion",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "tier-one-in-a-minellion",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          },
+          {
+            "cells": [
+              "Mythic",
+              "20 to 25"
+            ],
+            "status": "working",
+            "recordKey": "tier-mythic",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          },
+          {
+            "cells": [
+              "Legendary",
+              "16 to 19"
+            ],
+            "status": "working",
+            "recordKey": "tier-legendary",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          },
+          {
+            "cells": [
+              "Rare",
+              "12 to 15"
+            ],
+            "status": "working",
+            "recordKey": "tier-rare",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          },
+          {
+            "cells": [
+              "Uncommon",
+              "8 to 11"
+            ],
+            "status": "working",
+            "recordKey": "tier-uncommon",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          },
+          {
+            "cells": [
+              "Basic",
+              "5 to 7"
+            ],
+            "status": "working",
+            "recordKey": "tier-basic",
+            "evidenceRefs": [
+              "ev_009"
+            ],
+            "observedAt": "2026-12-11",
+            "sourceUrl": "https://minellion.io/how-scoring-works"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "about",
+      "title": "How this record is made",
+      "body": "Minellion Answer Today is an independent site run by its owner. It is not made by Mojang or Microsoft, and it is separate from the people who run the original game.",
+      "items": [
+        {
+          "title": "Recorded by hand",
+          "body": "Someone plays the day's dig and copies the [answers list on its results screen](https://minellion.io/how-scoring-works): each prompt, its answers and their blocks. There is no public list to pull from, so the record lands after the new day begins."
+        },
+        {
+          "title": "Why a depth moves",
+          "body": "Blocks come from how often players in Potato Party name an answer, per the [scoring rules](https://minellion.io/how-scoring-works), so one name can dig a different depth tomorrow."
+        },
+        {
+          "title": "Streaks",
+          "body": "This site stores no game progress and tracks no streak. A streak lives in your account at the original site."
+        },
+        {
+          "title": "Free, and Remove Ads",
+          "body": "Everything here is free without signing in. Remove Ads is $5, paid once, and takes the ad slots off every page for good on your account."
+        },
+        {
+          "title": "Your visit",
+          "body": "Visits are counted without cookies or identifiers; the [privacy policy](/privacy/) says what that covers."
+        }
+      ]
+    },
+    {
+      "id": "back-to-the-dig",
+      "title": "Back to the dig",
+      "body": "Today's seven prompts are waiting at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "I searched for Mineillion. Is this the right place?",
+      "answer": "Yes. The game is spelled Minellion, and its [own FAQ](https://minellion.io/faq) lists Mineillion, Minelion, Minemillion and Minillion as common spellings of the same name. The answers here are for that one game."
+    },
+    {
+      "question": "Is there a hint that does not give the answer away?",
+      "answer": "Not a separate one. Open only the prompt you are stuck on and the other six stay hidden, so the rest of the day is yours to solve."
+    },
+    {
+      "question": "A name dug fewer blocks for me than it says here. What should I do?",
+      "answer": "Check that you played at minellion.io and spelled the name the same way. If both match, the record may be wrong: write through the [contact page](/contact/) with the date, the prompt and the name you typed."
+    },
+    {
+      "question": "Can I share these lists on my own site or video?",
+      "answer": "The [terms of use](/terms/) explain how the lists may be shared. Linking to this page is the simplest way and keeps the record with its date."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Minellion Answer Today",
+        "url": "https://site.example/",
+        "publisher": {
+          "@id": "https://site.example/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#org",
+        "name": "Minellion Answer Today",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "I searched for Mineillion. Is this the right place?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The game is spelled Minellion, and its own FAQ lists Mineillion, Minelion, Minemillion and Minillion as common spellings of the same name. The answers here are for that one game."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a hint that does not give the answer away?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not a separate one. Open only the prompt you are stuck on and the other six stay hidden, so the rest of the day is yours to solve."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A name dug fewer blocks for me than it says here. What should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check that you played at minellion.io and spelled the name the same way. If both match, the record may be wrong: write through the contact page with the date, the prompt and the name you typed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share these lists on my own site or video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The terms of use explain how the lists may be shared. Linking to this page is the simplest way and keeps the record with its date."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

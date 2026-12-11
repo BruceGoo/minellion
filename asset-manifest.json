@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/copying-the-results-screen.png",
+    "/images/vision-manifest.json",
+    "/images/entities/tier-one-in-a-minellion.svg",
+    "/images/entities/tier-mythic.svg",
+    "/images/entities/tier-legendary.svg",
+    "/images/entities/tier-rare.svg",
+    "/images/entities/tier-uncommon.svg",
+    "/images/entities/tier-basic.svg",
+    "/images/entities/advertising.svg"
+  ],
+  "missing": []
+}

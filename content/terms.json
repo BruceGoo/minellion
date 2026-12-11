@@ -1,0 +1,58 @@
+{
+  "title": "Terms of Use | Minellion Answer Today",
+  "description": "The rules for using Minellion Answer Today: an independent fan-made answers site, not affiliated with Mojang, Microsoft or the game's makers, with answers as recorded.",
+  "h1": "Terms of Use | Minellion Answer Today",
+  "heroText": "By using Minellion Answer Today you agree to these terms. They are short because the site is simple: it publishes the day's answers and sells one optional purchase.",
+  "ctas": [
+    {
+      "label": "Send a question about these terms",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "What this site is",
+      "body": "Minellion Answer Today is an independent site run by its owner. It is a fan-made answers guide, not the game and not part of it.",
+      "items": [
+        {
+          "title": "No affiliation",
+          "body": "Minecraft is a trademark of Mojang and Microsoft. Minellion is made by its own creators. This site is not affiliated with, endorsed by or sponsored by any of them."
+        },
+        {
+          "title": "Answers as recorded",
+          "body": "Prompts and the deepest answers shown for each band, from One in a Minellion to Basic, are records of what was dug. The game can change at any time."
+        },
+        {
+          "title": "The dig resets daily",
+          "body": "The dig changes at 00:00 UTC, so an answer shown here belongs to one date only."
+        }
+      ]
+    },
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Use it for free and come back for each daily dig. Do not copy the whole site, resell its content, scrape it to build a competing archive, or interfere with how it runs."
+    },
+    {
+      "id": "purchase-and-liability",
+      "title": "The Remove Ads purchase",
+      "body": "Remove Ads is a one-time purchase that removes advertising on this site for the browser you bought it on. Its price is on the [pricing page](/pricing/), and refunds are handled as the [refund policy](/refund/) describes.",
+      "items": [
+        {
+          "title": "As is",
+          "body": "Answers are published in good faith. If a recorded answer looks wrong, the site may correct it; no particular result in the game is promised."
+        },
+        {
+          "title": "Limit of responsibility",
+          "body": "The site's responsibility is limited to what you paid it, at most the price of Remove Ads."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

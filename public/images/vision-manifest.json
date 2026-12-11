@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T11:00:10.448Z",
+  "assets": {
+    "/images/copying-the-results-screen.png": {
+      "path": "/images/copying-the-results-screen.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand writing in an open notebook with a pen, positioned on a desk in front of a partially visible laptop keyboard, with a person in a purple sweater.",
+      "subjectTags": [
+        "writing",
+        "notebook",
+        "hand",
+        "laptop",
+        "desk",
+        "work"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-11T11:00:10.448Z",
+      "sourceEtag": "8aa49df68d715f69f19f818b0be52a6b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-11T11:00:10.448Z"
+  }
+}

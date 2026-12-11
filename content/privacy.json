@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy | Minellion Answer Today",
+  "description": "What Minellion Answer Today stores when you read today's prompts and answers, what the Remove Ads purchase keeps, and how to ask for your data to be deleted.",
+  "h1": "Privacy Policy | Minellion Answer Today",
+  "heroText": "This page says what Minellion Answer Today keeps when you visit, which is very little: there is no account, and the prompts you open are not stored with your name.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-keep",
+      "title": "What this site keeps",
+      "body": "You can read every prompt and answer, from One in a Minellion down to Basic, without an account. The short list below is all there is.",
+      "items": [
+        {
+          "title": "Server logs",
+          "body": "Standard request logs record the page address, the time and an anonymised network address so the site can run and be debugged."
+        },
+        {
+          "title": "The Remove Ads purchase",
+          "body": "Payment is handled by the payment processor. This site keeps a record that the purchase happened, not your full card details."
+        },
+        {
+          "title": "Nothing about your digs",
+          "body": "Which prompts you open on the daily dig is not saved. The Past digs archive holds the game's answers, not your activity."
+        },
+        {
+          "title": "Cookies",
+          "body": "Only what running the site needs. The [cookie policy](/cookies/) lists them."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can ask at any time what is held about you and have it deleted. Write through the form on the [contact page](/contact/) and include the date and the payment reference if your question is about a purchase. Deletion closes nothing you need: the answers are public again at 00:00 UTC for everyone."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Minellion Answer Today",
+  "short_name": "Minellion Answer Today",
+  "description": "Today's Minellion answers for all 7 prompts, collapsed by default. Tap a prompt to see the deepest recorded answers and blocks dug. Updated daily after 00:00 UTC.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef2f0",
+  "theme_color": "#eef2f0",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

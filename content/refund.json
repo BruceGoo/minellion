@@ -1,0 +1,49 @@
+{
+  "title": "Refund Policy | Minellion Answer Today",
+  "description": "How to request a refund for the Remove Ads purchase on Minellion Answer Today, what to include, and when a request cannot be accepted.",
+  "h1": "Refund Policy | Minellion Answer Today",
+  "heroText": "Remove Ads is a one-time payment, so there is no subscription to cancel. If something went wrong with the purchase, you can ask for a refund through the contact form.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Write through the form on the [contact page](/contact/). A complete request can be handled in one reply.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The payment reference from your receipt, the date of purchase and the browser or device you used."
+        },
+        {
+          "title": "What happens next",
+          "body": "The purchase record is checked against the payment processor. If it matches, the refund goes back to the same payment method."
+        },
+        {
+          "title": "After a refund",
+          "body": "Advertising returns on this browser. The daily prompts, Mythic down to Basic, stay free to read as before."
+        }
+      ]
+    },
+    {
+      "id": "what-cannot-be-refunded",
+      "title": "What cannot be refunded",
+      "body": "A request cannot be accepted when the payment reference does not match a purchase, when the same purchase has already been refunded, or when the card used belongs to someone else who has disputed it with their bank."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I lose the answers if I get a refund?",
+      "answer": "No. The answers are free with or without Remove Ads. After a refund the ads return, and the dig still resets at 00:00 UTC with the deepest answers recorded for each band, from Mythic and Rare down to bedrock."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
