@@ -15,6 +15,16 @@ function clientIp(request) {
   return cf || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
+/** Every object under `prefix` in an R2 bucket, a page at a time. */
+async function* paginate(bucket, prefix, pageSize) {
+  let cursor;
+  do {
+    const page = await bucket.list({ prefix, limit: pageSize, cursor });
+    yield page;
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+}
+
 /** Per-IP limiter: `max` hits per `windowSeconds`, counted in D1 so every isolate agrees. */
 async function rateLimited(db, prefix, ip, max, windowSeconds) {
   const hit = `${prefix}:${sha256(ip).slice(0, 32)}`;
@@ -256,8 +266,6 @@ export async function handleApiRequest(request, env) {
   // ---- contact ----
   if (path === "/api/_site/contact" && method === "POST") {
     const ip = clientIp(request);
-    if (!db) return json({ error: "store_unavailable" }, 503);
-    if (await rateLimited(db, "contact", ip, 5, 3600)) return json({ error: "rate_limited" }, 429);
     let body;
     try {
       body = await request.json();
@@ -268,6 +276,37 @@ export async function handleApiRequest(request, env) {
     const message = String(body?.message ?? "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
     if (message.length < 10) return json({ error: "message_too_short" }, 400);
+    if (!db) {
+      // No D1 on this Worker (the account is at its free D1 limit): the same
+      // record and the same per-IP limit are kept as objects in the R2 bucket
+      // CONTACT_STORE, one folder per IP hash and hour.
+      const store = env.CONTACT_STORE;
+      if (!store) return json({ error: "store_unavailable" }, 503);
+      const ipHash = sha256(ip).slice(0, 32);
+      const now = nowSeconds();
+      const prefix = `contact/${Math.floor(now / 3600)}/${ipHash}/`;
+      let hits = 0;
+      let dup = false;
+      try {
+        for (const page of paginate(store, prefix, 50)) {
+          for (const obj of page.objects ?? []) {
+            hits += 1;
+            if (now - Number(obj.customMetadata?.created_at ?? 0) < 600 && obj.customMetadata?.fingerprint === sha256(`${email}\n${message}`)) dup = true;
+          }
+        }
+      } catch {}
+      if (hits >= 5) return json({ error: "rate_limited" }, 429);
+      if (!dup) {
+        try {
+          await store.put(`${prefix}${now}-${randomUUID()}.json`, JSON.stringify({ email, message, created_at: now }), {
+            customMetadata: { created_at: String(now), fingerprint: sha256(`${email}\n${message}`) },
+          });
+        } catch {
+          return json({ error: "store_unavailable" }, 503);
+        }
+      }
+      return json({ sent: true });
+    }
     const ipHash = sha256(ip).slice(0, 32);
     const recent = await db.prepare("SELECT 1 AS dup FROM shipsite_contact_messages WHERE email = ? AND message = ? AND created_at > ?").bind(email, message, nowSeconds() - 600).first().catch(() => null);
     if (!recent) await db.prepare("INSERT INTO shipsite_contact_messages(email, message, ip_hash, created_at) VALUES(?, ?, ?, ?)").bind(email, message, ipHash, nowSeconds()).run();

@@ -15,7 +15,7 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="legal-main">
-        <Section id="policy" title={content.h1} lead={content.heroText}>
+        <Section id="policy" level={1} title={content.h1} lead={content.heroText}>
           {updated ? (
             <p className="legal-updated">
               {t.legalUpdated} <time dateTime={updated}>{updated}</time>

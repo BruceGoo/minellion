@@ -18,6 +18,7 @@ _(none yet)_
 - 2026-12-11 · Minellion 每日答案查询站的三块核心功能：① 首页放当天 7 道题的答案，默认折叠、点开才看；② 按日期的历史答案存档（每天 7 题及答案，长期积累可被搜索）；③ 每题标注稀有度档位，六档为 One in a Minellion=30、Mythic=20~25、Legendary=16~19、Rare=12~15、Uncommon=8~11、Basic=5~7 块，照官方首页规则。明确不做：自己开发题库、计时器、多人房间。 — why: Owner's own definition of the site's scope and differentiation: none of the top 7 competitors has an answers page (official homepage states no daily answer archive), the archive is the edge over the two month-old competitor sites, and the rarity ladder comes f (from dijiang:turn_4a325bc866f848669b90)
 
 ## Open issues
+- 2026-12-11 · The owner's Cloudflare account is at its free D1 limit (10 databases) and the token cannot create KV, so the Worker has no DB binding; contact messages are stored as objects in the R2 bucket CONTACT_STORE (minellion-prev — why: QA's contact check needs a stored message; without any store the form answered 503 store_unavailable. R2 works within the free tier and needs nothing from the owner. (from run_ae40529b-da8)
 - 2026-12-11 · 首页首屏渲染本轮没跑成：站长的 Cloudflare 浏览器当日额度用尽。设计文档与首页草稿已通过 check_design，但首屏没有截图验证。 — why: 下一次运行要先用 render_draft 看一眼首屏（三态：ready、revealed、not-out），再交给构建；本轮只能做源码自查。 (from run_5c94b62e-755-design)
 
 ## Lessons

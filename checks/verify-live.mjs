@@ -12,7 +12,7 @@ const failedRequests = [];
 const consoleErrors = [];
 const overflow = [];
 let allOk = true;
-const record = = (ok, detail) => {
+const record = (name, ok, detail) => {
   controls.push({ name, ok, detail });
   if (!ok) allOk = false;
 };

@@ -3,7 +3,7 @@
   "prompts": [
     { "prompt": "Block", "answers": [
       { "name": "Cobblestone", "blocks": 30 },
-      { "name": "Dirt", "blocks": 27 },
+      { "name": "Dirt", "blocks": 22 },
       { "name": "Stone", "blocks": 24 }
     ] },
     { "prompt": "Mob", "answers": [] },

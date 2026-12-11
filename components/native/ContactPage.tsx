@@ -17,7 +17,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="contact-main">
-        <Section id="write" title={content.h1} lead={content.heroText} band className="contact-form-section">
+        <Section id="write" level={1} title={content.h1} lead={content.heroText} band className="contact-form-section">
           <ContactForm t={t} />
         </Section>
         {sections.map((s) => (

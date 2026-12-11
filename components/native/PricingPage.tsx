@@ -18,7 +18,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="pricing-main">
-        <Section id="plans" title={content.h1} lead={content.heroText}>
+        <Section id="plans" level={1} title={content.h1} lead={content.heroText}>
           <Plans>
             {plans?.items?.map((it, i) => (
               <PlanCard
