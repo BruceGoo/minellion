@@ -9,28 +9,40 @@ import Link from "next/link";
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const back = content.ctas?.[0];
+  const sections = content.sections ?? [];
+  const backHref = back?.href ?? "/";
+  const backLabel = back?.label ?? t.fanDisclaimer;
+  const backLink = <Link className="ss-primary" href={backHref}>{backLabel}</Link>;
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="contact-main">
-        {content.sections.map((s) => (
+        <Section id="write" title={content.h1} lead={content.heroText} band className="contact-form-section">
+          <ContactForm t={t} />
+        </Section>
+        {sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-            {s.items?.length ? (
-              <ul className="contact-list">
-                {s.items.map((it) => (
-                  <li key={it.title ?? it.body}>
-                    {it.title ? <strong>{inline(it.title)}</strong> : null}
-                    {it.title ? " " : null}
-                    {inline(it.body ?? "")}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <SectionItems items={s.items} />
           </Section>
         ))}
-        {back ? <Closing id="back-to-the-dig" title={t.fanDisclaimer} action={<Link className="ss-primary" href={back.href}>{back.label}</Link>} /> : null}
+        <Closing id="back-to-the-dig" title={t.fanDisclaimer} action={backLink} />
       </main>
       <SiteFooter route={route} content={content} config={config} />
     </>
+  );
+}
+
+function SectionItems({ items }: { items?: { title?: string; body?: string }[] }) {
+  if (!items?.length) return null;
+  return (
+    <ul className="contact-list">
+      {items.map((it) => (
+        <li key={it.title ?? it.body}>
+          {it.title ? <strong>{inline(it.title)}</strong> : null}
+          {it.title && it.body ? " " : null}
+          {inline(it.body ?? "")}
+        </li>
+      ))}
+    </ul>
   );
 }
