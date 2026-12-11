@@ -13,12 +13,19 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="contact-main">
-        <Section id="write" title={content.h1} lead={content.heroText} band className="contact-form-section">
-          <ContactForm t={t} />
-        </Section>
         {content.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-            {s.items?.length ? <ul className="contact-list">{s.items.map((it) => <li key={it.title ?? it.body}>{it.title ? <><strong>{inline(it.title)}</strong> {inline(it.body ?? "")}</> : inline(it.body ?? "")}</li>)}</ul> : null}
+            {s.items?.length ? (
+              <ul className="contact-list">
+                {s.items.map((it) => (
+                  <li key={it.title ?? it.body}>
+                    {it.title ? <strong>{inline(it.title)}</strong> : null}
+                    {it.title ? " " : null}
+                    {inline(it.body ?? "")}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </Section>
         ))}
         {back ? <Closing id="back-to-the-dig" title={t.fanDisclaimer} action={<Link className="ss-primary" href={back.href}>{back.label}</Link>} /> : null}
