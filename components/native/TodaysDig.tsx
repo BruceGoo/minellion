@@ -174,7 +174,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                     ) : (
                       <p className="dig-panel-empty">{t.digNotOut}</p>
                     )}
-                    <a className="dig-report" href={contactHref}>{t.digReport}</a>
+                    <a className="dig-report" href={`${contactHref}?date=${encodeURIComponent(shownDate ?? "")}&prompt=${encodeURIComponent(p.prompt)}`}>{t.digReport}</a>
                   </div>
                 ) : null}
               </li>

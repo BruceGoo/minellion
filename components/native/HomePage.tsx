@@ -4,14 +4,38 @@ import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
 import { HeroTool, Section, Closing, Faq, Points, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
+import { dayWords } from "@/lib/minellion-record";
 
 /** The home: the day's record is the page, set in a shaft of sky and grass. */
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const contactHref = config.routes.some((r) => r.path === "/contact") ? "/contact/" : "/";
-  const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: { caption?: string } }[] = content.sections ?? [];
+  type Row = { cells?: string[]; sourceUrl?: string };
+type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
+const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
   const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image;
   const revealLabel = content.ctas?.find((c) => c.href === "/")?.label ?? content.ctas?.[0]?.label;
+
+  const copyTable = (table: CopyTable) => (
+    <div className="dig-table-wrap">
+      {table.lastCheckedAt ? (
+        <p className="dig-table-date">{t.checkedOn} <time dateTime={table.lastCheckedAt}>{dayWords(table.lastCheckedAt)}</time></p>
+      ) : null}
+      <table className="dig-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead><tr>{table.columns?.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {table.rows?.map((r) => (
+            <tr key={r.cells?.[0]}>
+              <th scope="row">{r.cells?.[0]}</th>
+              <td>{r.cells?.slice(1).map((c) => <span key={c}>{c}</span>)}</td>
+              {r.sourceUrl ? <td><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer">{t.sourceLink}</a></td> : null}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <>
@@ -37,6 +61,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             return (
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
                 {list}
+                {s.table ? copyTable(s.table) : null}
               </Section>
             );
           }

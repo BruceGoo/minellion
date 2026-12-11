@@ -64,3 +64,9 @@ export function normalizeRecord(value: unknown, date: string): DayRecord {
   });
   return { date, prompts: clean };
 }
+
+/** A date in words: "11 December 2026". */
+export function dayWords(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}`;
+}

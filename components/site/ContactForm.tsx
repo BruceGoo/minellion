@@ -10,6 +10,16 @@ export function ContactForm({ t }: { t: Strings }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
+  /* A report link from a day's row arrives with the date and prompt: start the message with them. */
+  useState(() => {
+    if (typeof window === "undefined") return;
+    const q = new URLSearchParams(window.location.search);
+    const date = q.get("date");
+    const prompt = q.get("prompt");
+    if (!date || !prompt) return;
+    setMessage(formatMessage(t.digReportPrefill, { date, prompt }));
+  });
+
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;

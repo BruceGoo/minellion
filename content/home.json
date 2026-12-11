@@ -14,15 +14,19 @@
     {
       "id": "todays-answers",
       "title": "Today's seven prompts",
-      "body": "Each Minellion answer today is listed as the original site, [minellion.io](https://minellion.io/), scores it; other sites using the name keep their own lists, so their answers differ (read 11 Dec 2026). A dig starts at Y 64, and your score is the blocks dug by all seven answers.",
+      "body": "The tool above lists the seven Daily prompts in the order the game asks them. Every row is collapsed when the page loads, so you can check one answer without seeing the rest. Tap a prompt to open it: the accepted answers appear deepest first, each with its block count and tier name. Open a second prompt and the first closes; press the same one again to fold it back. Under the date, a countdown shows the time left until 00:00 UTC, when the next Daily begins. The rows here stay collapsed as well.",
       "items": [
         {
-          "title": "Not out yet",
-          "body": "Until today's results screen has been copied, a prompt says its record is not out yet. A placeholder is never shown in its place."
+          "title": "Collapsed until you tap",
+          "body": "Nothing is spoiled on arrival. A row shows its prompt and how many answers are recorded, and nothing more until you press it."
         },
         {
-          "title": "The new day",
-          "body": "A new set of seven prompts starts at 00:00 UTC, and each answer's depth is the same for every player that day."
+          "title": "Blocks and tier beside each answer",
+          "body": "An opened row lists the accepted answers with the blocks each one earned and the tier that count falls in, from Basic up to One in a Minellion."
+        },
+        {
+          "title": "Not out yet instead of a guess",
+          "body": "A prompt whose answers are not confirmed for the date says so. The record is filled in only after the day's Daily has been played and checked."
         }
       ],
       "table": {
@@ -117,52 +121,60 @@
     {
       "id": "about",
       "title": "How this record is made",
-      "body": "Minellion Answer Today is an independent site run by its owner. It is not made by Mojang or Microsoft, and it is separate from the people who run the original game.",
+      "body": "The record is played, not guessed. Each day the Daily is played once through, all seven answers are written down as accepted, and anything unusual is checked against the day's discussion on Reddit and the YouTube runs posted that day.",
       "items": [
         {
-          "title": "Recorded by hand",
-          "body": "Someone plays the day's dig and copies the [answers list on its results screen](https://minellion.io/how-scoring-works): each prompt, its answers and their blocks. There is no public list to pull from, so the record lands after the new day begins."
+          "title": "Played once a day",
+          "body": "One Daily round, seven prompts, about three minutes. The answers that the game accepted are the ones recorded, in the order the prompts came up."
         },
         {
-          "title": "Why a depth moves",
-          "body": "Blocks come from how often players in Potato Party name an answer, per the [scoring rules](https://minellion.io/how-scoring-works), so one name can dig a different depth tomorrow."
+          "title": "Checked against the day's community",
+          "body": "Unusual answers are compared with the day's posts and video runs before they are published. Others' question banks are not copied and the game's code is not scraped."
         },
         {
-          "title": "Streaks",
-          "body": "This site stores no game progress and tracks no streak. A streak lives in your account at the original site."
+          "title": "A report link under every answer",
+          "body": "Report a wrong answer opens the contact page with the date and prompt filled in. A correction is published once the day's reports agree."
         },
         {
-          "title": "Free, and Remove Ads",
-          "body": "Everything here is free without signing in. Remove Ads is $5, paid once, and takes the ad slots off every page for good on your account."
-        },
-        {
-          "title": "Your visit",
-          "body": "Visits are counted without cookies or identifiers; the [privacy policy](/privacy/) says what that covers."
+          "title": "An unofficial fan record",
+          "body": "This site is not affiliated with, sponsored by or endorsed by Mojang, Microsoft or the game's makers. The game is theirs; this archive is a fan's notes."
         }
       ]
     },
     {
       "id": "back-to-the-dig",
       "title": "Back to the dig",
-      "body": "Today's seven prompts are waiting at the top of this page."
+      "body": "Open today's seven answers, one at a time."
     }
   ],
   "faq": [
     {
-      "question": "I searched for Mineillion. Is this the right place?",
-      "answer": "Yes. The game is spelled Minellion, and its [own FAQ](https://minellion.io/faq) lists Mineillion, Minelion, Minemillion and Minillion as common spellings of the same name. The answers here are for that one game."
+      "question": "Is there a Minellion answer archive on the official site?",
+      "answer": "No. The official site states that it keeps no spoiler archive of the daily answers. This page is that archive, built one day at a time from played Daily rounds."
     },
     {
-      "question": "Is there a hint that does not give the answer away?",
-      "answer": "Not a separate one. Open only the prompt you are stuck on and the other six stay hidden, so the rest of the day is yours to solve."
+      "question": "When do today's answers update?",
+      "answer": "The Daily changes at 00:00 UTC for every player. The countdown under the date shows how long is left; the new date's record appears here once it has been played and checked. Until then a prompt reads Not out yet rather than a guess."
     },
     {
-      "question": "A name dug fewer blocks for me than it says here. What should I do?",
-      "answer": "Check that you played at minellion.io and spelled the name the same way. If both match, the record may be wrong: write through the [contact page](/contact/) with the date, the prompt and the name you typed."
+      "question": "Are the answers the same for everyone?",
+      "answer": "Yes. The Daily is one set of seven prompts for the whole world on a given UTC date. Unlimited gives a different seven each time, so this record covers the Daily only."
     },
     {
-      "question": "Can I share these lists on my own site or video?",
-      "answer": "The [terms of use](/terms/) explain how the lists may be shared. Linking to this page is the simplest way and keeps the record with its date."
+      "question": "What do the tiers mean?",
+      "answer": "They are the game's own reward ladder, by blocks earned: One in a Minellion 30, Mythic 20 to 25, Legendary 16 to 19, Rare 12 to 15, Uncommon 8 to 11, Basic 5 to 7. Each opened answer shows its tier and block count beside its name."
+    },
+    {
+      "question": "Why is an answer marked not out yet?",
+      "answer": "It means the prompt's accepted answers have not been confirmed for the date. Rather than guess, the row waits until the day's run and the community reports agree."
+    },
+    {
+      "question": "Can I hide an answer again after opening it?",
+      "answer": "Yes. Press the same prompt a second time and its row folds back. Opening another prompt closes the one that was open, so only one answer is on screen at a time."
+    },
+    {
+      "question": "What if an answer is wrong?",
+      "answer": "Use the Report a wrong answer link under each opened row. It opens the contact page with the date and prompt filled in, and a corrected record is published after the day's reports are checked."
     }
   ],
   "schema": {

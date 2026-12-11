@@ -32,6 +32,8 @@ const primary = {
   digShow: "Show answers for {prompt}",
   digHide: "Hide answers for {prompt}",
   digReport: "Something wrong here? Tell us.",
+  digReportPrefill: "{date}, {prompt}: the recorded answer is wrong.",
+  checkedOn: "Checked", sourceLink: "Source",
   digArchiveHeading: "Answer archive",
   digArchiveLede: "Every recorded day, seven prompts each. New days appear as they are played.",
   digArchiveEmpty: "No archived days yet.",
