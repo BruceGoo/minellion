@@ -1,0 +1,67 @@
+{
+  "title": "How Minellion Scoring Works: Tiers, Depth & Blocks",
+  "description": "How Minellion scoring works: seven prompts, a 25-second clock, the block tiers from One in a Minellion to Basic, and how depth counts.",
+  "h1": "How Minellion Scoring Works",
+  "heroText": "A run is seven prompts, one clock per prompt, and a score counted in blocks. This page walks through each step, from typing a name to the tier it lands in.",
+  "ctas": [
+    {
+      "label": "See today's answers",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse the archive",
+      "href": "/archive/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-run-is",
+      "title": "What a run is",
+      "body": "One run is seven open prompts in a row. Each prompt gives you a question and a 25-second clock. You answer by typing a name before the clock runs out, then the next prompt starts. Your score for the run is the sum of what your seven names dug."
+    },
+    {
+      "id": "how-a-name-scores",
+      "title": "How a name scores",
+      "body": "Only a listed name counts. Every name the game recognises sits on a block tier, and the tier decides how many blocks that answer digs. Type a listed name and you get its tier's blocks; type something the game does not list and nothing is scored yet."
+    },
+    {
+      "id": "tier-table",
+      "title": "The block tiers",
+      "body": "Every listed name maps to one of these six tiers. The blocks column is what the answer is worth."
+    },
+    {
+      "id": "misses-and-retries",
+      "title": "Misses and retries",
+      "body": "A miss or a timeout scores zero for that prompt. But an unrecognised name is not final: while time is still on the clock, you can clear it and try another name. Only when the clock hits zero does the prompt close unscored."
+    },
+    {
+      "id": "what-depth-means",
+      "title": "What depth means",
+      "body": "Y starts at 64, the surface. Depth is the meter of how far your answer dug, not a second score: a name that digs deeper shows a lower Y and lands in a higher tier. Dug blocks stack in the hotbar, which holds 64 blocks to a slot, so a deep dig fills slots fast."
+    },
+    {
+      "id": "unofficial-note",
+      "title": "Which game this describes",
+      "body": "This page is unofficial and describes only the original game at minellion.io. Other games with the same name score differently, so the tiers and clock here do not carry over to them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens if the clock runs out?",
+      "answer": "The prompt closes with zero blocks and the run moves to the next prompt. Your earlier scores are kept."
+    },
+    {
+      "question": "Can I retry a name the game doesn't recognise?",
+      "answer": "Yes, as long as time is left on the 25-second clock. Clear the unrecognised name and type another one before the clock runs out."
+    },
+    {
+      "question": "What is the highest tier?",
+      "answer": "One in a Minellion, worth 30 blocks. Above Mythic, it is the deepest dig the game recognises."
+    },
+    {
+      "question": "Is depth a separate score?",
+      "answer": "No. Depth is the meter of how far your name dug, starting from Y 64 at the surface. Your score is the blocks each listed name earns, and a deeper dig simply lands in a higher tier."
+    }
+  ]
+}

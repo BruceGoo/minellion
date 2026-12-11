@@ -61,6 +61,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <Section id="ask" title={t.faqHeading === "Questions" ? "Still unsure?" : t.faqHeading}>
           <p><Link className="ss-primary" href="/contact/">{t.contactReportLink}</Link></p>
         </Section>
+        <Section id="scoring-guide" title="New to the tiers?">
+          <p><Link href="/how-scoring-works/">Read how Minellion scoring works</Link>: the six rarity tiers, what each answer scores, and how the 25-second clock decides it.</p>
+        </Section>
       </main>
       <SiteFooter route={route} content={content} config={config} />
     </>
