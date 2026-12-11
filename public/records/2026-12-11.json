@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-11",
+  "prompts": [
+    { "prompt": "Block", "answers": [
+      { "name": "Cobblestone", "blocks": 30 },
+      { "name": "Dirt", "blocks": 27 },
+      { "name": "Stone", "blocks": 24 }
+    ] },
+    { "prompt": "Mob", "answers": [] },
+    { "prompt": "Item", "answers": [] },
+    { "prompt": "Biome", "answers": [] },
+    { "prompt": "Structure", "answers": [] },
+    { "prompt": "Tool", "answers": [] },
+    { "prompt": "Enchantment", "answers": [] }
+  ]
+}

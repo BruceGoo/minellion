@@ -1,56 +1,25 @@
 {
-  "title": "Cookies | Minellion Answer Today",
-  "description": "Which cookies Minellion Answer Today sets, why they exist, how long they last, and how to remove them.",
-  "h1": "Cookies | Minellion Answer Today",
-  "heroText": "This site sets as few cookies as it can. This page lists each one, what it does and how long it stays on your device.",
-  "ctas": [
-    {
-      "label": "Ask about cookies",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Minellion Answer Today",
+  "description": "Cookie Policy for Minellion Answer Today: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Minellion Answer Today. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookies-we-set",
-      "title": "Cookies this site sets",
-      "body": "The list is short. Nothing here tracks you across other websites for advertising profiles of our own.",
-      "table": {
-        "caption": "Cookies on Minellion Answer Today",
-        "columns": [
-          "Cookie",
-          "Purpose",
-          "Lasts"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Payment record",
-              "Remembers that this browser bought Remove Ads, so ads stay off",
-              "As long as it stays in your browser"
-            ]
-          },
-          {
-            "cells": [
-              "Essential",
-              "Keeps the page working and the site's own counters consistent",
-              "Only as long as the site needs it"
-            ]
-          },
-          {
-            "cells": [
-              "Advertising",
-              "Chosen by the ad provider that shows the ad on the free pages",
-              "Set by the provider, under its own policy"
-            ]
-          }
-        ]
-      }
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "your-control",
-      "title": "Your control",
-      "body": "Your browser can block or delete any of these cookies in its settings. Blocking advertising cookies may leave the ad slot empty; deleting the payment cookie means the site no longer knows this browser bought Remove Ads, and the [refund page](/refund/) and [contact page](/contact/) say what to do then."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-11"
+  }
 }

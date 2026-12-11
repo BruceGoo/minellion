@@ -1,45 +1,207 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
+/* Minellion Answer Today's own stylesheet. The recipe (recipe-styles.ts) sets the
+   tokens and the controls; this file composes the home's shaft and its parts. */
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
   --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
   --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
-
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* The first screen: sky above, a grass lip below, the record hanging in the shaft. */
+.dig-stage {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.dig-stage .ss-hero-tool {
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+
+/* The tool itself: a bar (day and countdown), seven shaft rows, the archive. */
+.dig { width: 100%; }
+.dig-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 20px;
+  background: var(--surface-alt);
+  border-bottom: 2px solid var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.dig-day { font-weight: 700; }
+.dig-count time { display: inline-block; min-width: 5.2em; font-weight: 700; color: var(--secondary); }
+.dig-count[data-countdown] { color: var(--muted); }
+
+.dig-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; padding: 14px 16px 4px; }
+.dig-row { margin: 0; }
+.shaft-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  font-size: 20px;
+  text-align: left;
+  border-radius: var(--radius-control);
+}
+.shaft-row:hover { background: var(--surface-alt); border-color: var(--text); }
+.shaft-row:active { background: var(--line); }
+.shaft-row:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.shaft-row[aria-expanded="true"] { background: var(--surface-alt); }
+.dig-row-n {
+  width: 34px; height: 34px; border-radius: 6px;
+  display: grid; place-items: center;
+  background: var(--text); color: var(--background);
+  font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 17px;
+}
+.dig-row-name { font-family: "Chakra Petch", sans-serif; font-weight: 600; }
+.dig-row-tier { font-size: 15px; color: var(--muted); font-weight: 700; text-align: right; }
+.dig-row-caret {
+  width: 12px; height: 12px;
+  border-right: 2.5px solid var(--text); border-bottom: 2.5px solid var(--text);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 150ms ease-out;
+}
+.shaft-row[aria-expanded="true"] .dig-row-caret { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* An opened row: the answer lands as a depth bar, deepest first. */
+.dig-panel { padding: 4px 16px 16px; }
+.dig-panel-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.dig-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.dig-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 14px;
+}
+.dig-answer-name { font-weight: 700; overflow-wrap: anywhere; }
+.dig-answer-tier { grid-column: 1; font-size: 15px; color: var(--muted); }
+.dig-answer .depth-track { grid-column: 2; grid-row: 1 / span 2; height: 18px; }
+.dig-answer-blocks { grid-column: 3; grid-row: 1 / span 2; font-variant-numeric: tabular-nums; font-weight: 700; }
+.dig-panel-empty { margin: 0; color: var(--muted); }
+.dig-report { display: inline-block; margin-top: 12px; font-size: 15px; min-height: 24px; }
+
+.dig-missing { margin: 0; padding: 20px 20px 28px; font-size: 20px; }
+
+/* The archive of earlier digs. */
+.dig-archive { padding: 14px 16px 16px; border-top: 1.5px solid var(--line); }
+.dig-archive-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.dig-days { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dig-day-link {
+  min-height: 44px; padding: 0 14px; font-size: 15px;
+  border-color: var(--line); color: var(--secondary);
+}
+.dig-day-link[aria-pressed="true"] { background: var(--text); color: var(--background); border-color: var(--text); }
+
+/* The rarity ladder beside the first section: six steps of stone to deep green. */
+.dig-tiers { list-style: none; margin: 0; padding: 18px 20px; background: var(--surface); border-radius: var(--radius); display: grid; gap: 10px; }
+.dig-tiers li { display: grid; grid-template-columns: 9.5em 3.5em minmax(0, 1fr); align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.dig-tier-name { font-weight: 700; }
+.dig-tier-range { text-align: right; color: var(--muted); }
+.dig-tier-bar { height: 14px; border-radius: 3px; overflow: hidden; display: block; background: var(--surface-alt); }
+.dig-tier-bar > span { display: block; height: 100%; }
+[data-tier="one"] .dig-tier-bar > span { background: var(--accent); }
+[data-tier="one"] .dig-tier-name { color: var(--accent); }
+[data-tier="mythic"] .dig-tier-bar > span, .dig-answer[data-tier="mythic"] .depth-fill { background: #7A3DB8; }
+[data-tier="legendary"] .dig-tier-bar > span, .dig-answer[data-tier="legendary"] .depth-fill { background: var(--secondary); }
+[data-tier="rare"] .dig-tier-bar > span, .dig-answer[data-tier="rare"] .depth-fill { background: #2E8F5C; }
+[data-tier="uncommon"] .dig-tier-bar > span, .dig-answer[data-tier="uncommon"] .depth-fill { background: #A86A1A; }
+[data-tier="basic"] .dig-tier-bar > span, .dig-answer[data-tier="basic"] .depth-fill { background: #8C9AA0; }
+
+.dig-figure { margin: 0; }
+.dig-figure img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: var(--radius); border: 1.5px solid var(--text); }
+.dig-figure figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+.dig-closing { display: inline-flex; align-items: center; min-height: 48px; font-size: 18px; }
+
+@media (max-width: 640px) {
+  .dig-bar { padding: 10px 14px; }
+  .dig-rows { padding: 10px 10px 2px; }
+  .shaft-row { grid-template-columns: auto 1fr auto; gap: 8px; padding: 10px 12px; font-size: 18px; min-height: 56px; }
+  .dig-row-tier { grid-column: 2 / span 1; grid-row: 2; text-align: left; font-size: 14px; }
+  .dig-row-caret { grid-column: 3; grid-row: 1 / span 2; }
+  .dig-row-n { grid-row: 1 / span 2; }
+  .dig-row-name { grid-row: 1; }
+  .dig-panel { padding: 0 12px 14px; }
+  .dig-answer { grid-template-columns: minmax(0, 1fr) auto; }
+  .dig-answer-tier { grid-column: 1; }
+  .dig-answer .depth-track { grid-column: 1 / span 1; grid-row: 3; }
+  .dig-answer-blocks { grid-column: 2; grid-row: 3; }
+  .dig-tiers li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dig-tier-bar { display: none; }
+}
+
+/* Chrome: a sky bar with the mark at the left, links grouped, account at the right. */
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 20;
+  padding: 10px 16px; background: var(--surface); color: var(--text);
+  border: 2px solid var(--text); border-radius: var(--radius-control); font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+.site-header { background: var(--sky); border-bottom: 3px solid var(--text); position: relative; z-index: 10; }
+.site-header-row {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px; min-height: 64px;
+  display: flex; align-items: center; gap: 24px;
+}
+.site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; min-height: 44px; }
+.site-brand img { width: 36px; height: 36px; display: block; }
+.site-brand-name { font-family: "Chakra Petch", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 19px; }
+.site-nav { display: flex; gap: 28px; margin-left: auto; }
+.site-nav-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
+  color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px;
+  border-bottom: 3px solid transparent;
+}
+.site-nav-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.site-nav-link[aria-current="page"] { border-bottom-color: var(--text); }
+.site-header-actions { display: flex; align-items: center; gap: 12px; }
+.site-header-actions > :first-child:empty { display: none; }
+.site-menu-button {
+  display: none; align-items: center; gap: 8px; padding: 0 14px; font-size: 15px;
+}
+.site-menu-lines { width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
+.site-menu { border-top: 2px solid var(--text); padding: 8px 20px 16px; background: var(--surface); }
+.site-menu nav { display: grid; gap: 2px; }
+.site-menu .site-nav-link { border-bottom: none; border-left: 4px solid transparent; padding-left: 10px; }
+.site-menu .site-nav-link[aria-current="page"] { border-left-color: var(--accent); }
+.site-menu a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-menu-button:focus-visible, .site-menu a:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .site-header-row { gap: 12px; padding: 0 14px; }
+  .site-nav { display: none; }
+  .site-menu-button { display: inline-flex; margin-left: auto; }
+  .site-brand-name { font-size: 13px; line-height: 1.15; }
+  .site-brand { flex: 1 1 auto; min-width: 0; gap: 8px; }
+  .site-brand img { width: 30px; height: 30px; }
+  .site-account { flex: 0 0 auto; margin-inline-start: 8px !important; }
+.site-account button, .site-account a { font-size: 13px !important; padding-left: 10px !important; padding-right: 10px !important; white-space: nowrap; }
+}
+@media (min-width: 761px) { .site-menu { display: none !important; } }
+
+.site-footer { background: var(--surface-alt); border-top: 3px solid var(--text); margin-top: 64px; }
+.site-footer-grid {
+  max-width: 1200px; margin: 0 auto; padding: 40px 20px 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
+}
+.site-footer-title { margin: 0 0 10px; font-family: "Chakra Petch", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 17px; }
+.site-footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.site-footer-col a { display: inline-flex; align-items: center; min-height: 32px; overflow-wrap: anywhere; }
+.site-footer-note { margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.site-footer-small { max-width: 1200px; margin: 0 auto; padding: 12px 20px 28px; font-size: 15px; color: var(--muted); }

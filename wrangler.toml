@@ -19,6 +19,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_bcc6b025-dd0"
 NEXT_PUBLIC_SITE_URL = "https://prj-bcc6b025-dd0-minellion.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -39,6 +40,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_bcc6b025-dd0"
 NEXT_PUBLIC_SITE_URL = "https://prj-bcc6b025-dd0-minellion.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -59,5 +61,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_PROJECT_ID = "prj_bcc6b025-dd0"
 NEXT_PUBLIC_SITE_URL = "https://prj-bcc6b025-dd0-minellion.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
