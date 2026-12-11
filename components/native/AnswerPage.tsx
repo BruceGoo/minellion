@@ -6,7 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { dayWords } from "@/lib/minellion-record";
 import Link from "next/link";
 
-/** /answer/: the answers archive by date, in the scoring guide's family of sections. */
+/** /answers/: the answers archive by date, in the scoring guide's family of sections. */
 export default function AnswerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
@@ -20,8 +20,16 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
             aside={s.id === "date-archive" ? <DigTiers /> : undefined}>
             {s.body ? <p>{s.body}</p> : null}
             {s.id === "date-archive" ? (
+              <ul>
+                <li><Link href="/unlimited/">Minellion Unlimited</Link></li>
+                <li><Link href="/infinite/">Minellion Infinite</Link></li>
+                <li><Link href="/vs-krillion/">Minellion vs Krillion</Link></li>
+              </ul>
+            ) : null}
+            {s.id === "date-archive" ? (
               <TodaysDig t={t} contactHref="/contact/" />
             ) : null}
+            {s.id === "date-archive" ? <DayList /> : null}
             {s.id === "browse-the-archive" ? (
               <ul>
                 <li><Link href="/">Today's Minellion answers</Link></li>
@@ -52,7 +60,27 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
   );
 }
 
-/** /answer/<date>/: one recorded day, with its seven prompts collapsed. */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+/** Every day in public/records/, newest first, each linking to its own page. */
+export function DayList() {
+  let dates: string[] = [];
+  try {
+    const index = JSON.parse(readFileSync(path.join(process.cwd(), "public", "records", "index.json"), "utf8"));
+    dates = Array.isArray(index.dates) ? index.dates : [];
+  } catch {}
+  const sorted = [...dates].sort().reverse();
+  return sorted.length ? (
+    <ul className="day-list">
+      {sorted.map((d) => (
+        <li key={d}><Link href={`/answers/${d}/`}>Minellion answers for {dayWords(d)}</Link></li>
+      ))}
+    </ul>
+  ) : <p>No day is recorded yet.</p>;
+}
+
+/** /answers/<date>/: one recorded day, with its seven prompts collapsed. */
 export function AnswerRecordPage({ route, content, config, date }: NativeRouteProps & { date: string }) {
   const t = uiStringsFor(config.language);
   return (
@@ -66,7 +94,7 @@ export function AnswerRecordPage({ route, content, config, date }: NativeRoutePr
         </Section>
         <Closing id="more" title="More days"
           line="Every recorded day is in the answers archive."
-          action={<Link className="button" href="/answer/">Browse the answers archive</Link>} />
+          action={<Link className="button" href="/answers/">Browse the answers archive</Link>} />
       </main>
       <SiteFooter route={route} config={config} />
     </>

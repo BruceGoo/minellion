@@ -1,0 +1,58 @@
+{
+  "title": "Minellion Infinite: The Endless Mode, Explained",
+  "description": "Minellion Infinite is the endless way to play: round after round of seven prompts with the Daily's scoring. What it is, how it differs from the Daily, and which answers apply.",
+  "h1": "Minellion Infinite",
+  "heroText": "Infinite is Minellion played without the once-a-day limit: one round after another, seven prompts each, scored the same way as the Daily. Here is what the mode is and which answers this site can honestly give for it.",
+  "sections": [
+    {
+      "id": "what-infinite-is",
+      "title": "What Minellion Infinite is",
+      "body": "The Daily gives every player the same seven prompts once per UTC date. The endless mode, which players search for as Infinite and which the game calls Unlimited, keeps dealing rounds after that.",
+      "items": [
+        { "title": "No daily limit", "body": "Play another round as soon as one ends, at any hour." },
+        { "title": "New prompts every round", "body": "Each round deals its own seven, so no two players see the same endless set." },
+        { "title": "Blocks and tiers unchanged", "body": "One in a Minellion 30, Mythic 20 to 25, Legendary 16 to 19, Rare 12 to 15, Uncommon 8 to 11, Basic 5 to 7." }
+      ]
+    },
+    {
+      "id": "daily-against-infinite",
+      "title": "Daily against Infinite",
+      "body": "The modes are one game with two clocks.",
+      "table": {
+        "caption": "The Daily and the endless mode side by side",
+        "columns": ["", "Daily", "Infinite (Unlimited)"],
+        "rows": [
+          { "cells": ["How often", "Once a day", "Round after round"] },
+          { "cells": ["Prompts", "Shared by everyone", "Different every round"] },
+          { "cells": ["When it resets", "00:00 UTC", "It does not"] },
+          { "cells": ["Daily answer record here", "Yes", "Not possible, no shared set"] }
+        ]
+      }
+    },
+    {
+      "id": "infinite-answers",
+      "title": "Are there Infinite answers?",
+      "body": "Only in the sense that the game is the same. An endless round has no fixed answer list, because its prompts are dealt fresh each time. What carries over is which names score: the archive of past Daily answers is a list, prompt by prompt, of the names that have dug deepest."
+    },
+    {
+      "id": "get-better-at-infinite",
+      "title": "Getting better at the endless mode",
+      "body": "Browse the answers archive and open the prompt you keep missing, on a few different days. The names that recur near the top are the ones to remember.",
+      "closing": "Past Daily answers are the nearest thing to a word list for the endless mode."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are Minellion Infinite and Minellion Unlimited the same thing?",
+      "answer": "Yes. Players search for both words; the game has one repeatable mode beyond the Daily. This site calls it Unlimited in its records."
+    },
+    {
+      "question": "Is there a separate answer page for Infinite?",
+      "answer": "No honest one is possible: each round has different prompts. Today's Daily answers are on the home page, collapsed until you open them."
+    },
+    {
+      "question": "Does playing Infinite change my Daily answers?",
+      "answer": "No. The Daily is a separate round with its own seven prompts for the date."
+    }
+  ]
+}

@@ -55,7 +55,7 @@ export default function HowScoringWorksPage({ route, content, config }: NativeRo
         {ctas.length ? (
           <Closing id="browse" title="Put the tiers to work"
             action={ctas.map((c) => (
-              <Link key={c.href} className="ss-primary" href={c.href === "/archive/" ? "/answer/" : c.href}>{c.label}</Link>
+              <Link key={c.href} className="ss-primary" href={c.href === "/archive/" ? "/answers/" : c.href}>{c.label}</Link>
             ))} />
         ) : null}
       </main>

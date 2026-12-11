@@ -1,4 +1,5 @@
 import AnswerPage from "./AnswerPage";
+import ArticlePage from "./ArticlePage";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -27,7 +28,12 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": LegalPage,
   "/pricing/": PricingPage,
   "/how-scoring-works/": HowScoringWorksPage,
+  "/answers/": AnswerPage,
   "/answer/": AnswerPage,
+  "/unlimited/": ArticlePage,
+  "/infinite/": ArticlePage,
+  "/vs-krillion/": ArticlePage,
+  "/mineillion/": ArticlePage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,

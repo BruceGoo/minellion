@@ -222,15 +222,66 @@
       "canonical": "/how-scoring-works/"
     },
     {
-      "path": "/answer/",
+      "path": "/answers/",
       "contentKey": "answer",
       "role": "tool_variant",
-      "title": "Minellion Answers by Date: Past Daily Answers, No Spoilers",
+      "title": "Minellion Answers Archive: Past Daily Answers, No Spoilers",
       "description": "Browse Minellion answers by date: all 7 prompts of every recorded day, collapsed by default so nothing is spoiled until you open it. New records added daily.",
       "index": true,
       "navLabel": "Answer archive",
       "lastModified": "2026-12-11",
+      "canonical": "/answers/"
+    },
+    {
+      "path": "/answer/",
+      "contentKey": "answer-by-date",
+      "role": "tool_variant",
+      "title": "Minellion Answers by Date: Every Recorded Day",
+      "description": "The Minellion answers directory: every recorded day since the archive began, each opening its own page with all 7 prompts collapsed.",
+      "index": true,
+      "navLabel": "Answers by date",
+      "lastModified": "2026-12-11",
       "canonical": "/answer/"
+    },
+    {
+      "path": "/unlimited/",
+      "contentKey": "unlimited",
+      "role": "tool_variant",
+      "title": "Minellion Unlimited: How the Repeatable Mode Works",
+      "description": "Minellion Unlimited deals a fresh set of seven prompts after the Daily. What it is, how it differs from the Daily, and why daily answer records cover the Daily only.",
+      "index": true,
+      "lastModified": "2026-12-11",
+      "canonical": "/unlimited/"
+    },
+    {
+      "path": "/infinite/",
+      "contentKey": "infinite",
+      "role": "tool_variant",
+      "title": "Minellion Infinite: The Endless Mode, Explained",
+      "description": "Minellion Infinite is the endless way to play: round after round of seven prompts with the Daily's scoring. What it is, how it differs from the Daily, and which answers apply.",
+      "index": true,
+      "lastModified": "2026-12-11",
+      "canonical": "/infinite/"
+    },
+    {
+      "path": "/vs-krillion/",
+      "contentKey": "vs-krillion",
+      "role": "comparison",
+      "title": "Minellion vs Krillion: The Same Game Underneath, a Different Theme",
+      "description": "Minellion against Krillion: what stays the same underneath, what changes with the Minecraft theme, and how one game becomes many themes.",
+      "index": true,
+      "lastModified": "2026-12-11",
+      "canonical": "/vs-krillion/"
+    },
+    {
+      "path": "/mineillion/",
+      "contentKey": "mineillion",
+      "role": "content",
+      "title": "Mineillion: Minellion Answers for the Common Misspelling",
+      "description": "Mineillion is a common misspelling of Minellion. Today's seven answers, the archive by date, and how the name is spelled.",
+      "index": true,
+      "lastModified": "2026-12-11",
+      "canonical": "/mineillion/"
     }
   ],
   "nav": [
@@ -244,7 +295,7 @@
     },
     {
       "label": "Answer archive",
-      "href": "/answer/"
+      "href": "/answers/"
     },
     {
       "label": "Pricing",
@@ -926,6 +977,26 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Unlimited mode",
+          "href": "/unlimited/"
+        },
+        {
+          "label": "Infinite mode",
+          "href": "/infinite/"
+        },
+        {
+          "label": "Minellion vs Krillion",
+          "href": "/vs-krillion/"
+        },
+        {
+          "label": "Mineillion (misspelling)",
+          "href": "/mineillion/"
+        },
+        {
+          "label": "Answers by date (alternate)",
+          "href": "/answer/"
         }
       ]
     },

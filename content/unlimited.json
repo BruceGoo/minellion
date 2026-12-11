@@ -1,0 +1,59 @@
+{
+  "title": "Minellion Unlimited: How the Repeatable Mode Works",
+  "description": "Minellion Unlimited deals a fresh set of seven prompts after the Daily. What it is, how it differs from the Daily, and why daily answer records cover the Daily only.",
+  "h1": "Minellion Unlimited",
+  "heroText": "Unlimited is the game's repeatable mode: after the Daily, it deals another seven prompts, and another, for as long as you keep digging. This page says what it is and what it means for the answers on this site.",
+  "sections": [
+    {
+      "id": "what-unlimited-is",
+      "title": "What Minellion Unlimited is",
+      "body": "The Daily is one set of seven prompts for everyone on a given UTC date, once a day. Unlimited removes both limits. It keeps the seven prompts, the blocks and the six tiers, and deals a different set each time you play.",
+      "items": [
+        { "title": "As many rounds as you like", "body": "Finishing a round starts another. There is no once-a-day rule." },
+        { "title": "A different seven each time", "body": "The prompts are not the Daily's, so another player's Unlimited round is not yours." },
+        { "title": "The same scoring", "body": "Blocks, and the tiers from Basic to One in a Minellion, are scored exactly as in the Daily." }
+      ]
+    },
+    {
+      "id": "daily-against-unlimited",
+      "title": "Daily against Unlimited",
+      "body": "The two modes share the game and differ in what a record of it can say.",
+      "table": {
+        "caption": "The Daily and Unlimited side by side",
+        "columns": ["", "Daily", "Unlimited"],
+        "rows": [
+          { "cells": ["Rounds", "One a day", "As many as you like"] },
+          { "cells": ["Prompts", "The same seven for everyone", "A different seven each round"] },
+          { "cells": ["Resets", "At 00:00 UTC", "Never, each round is new"] },
+          { "cells": ["Scoring", "Blocks and six tiers", "Blocks and six tiers"] },
+          { "cells": ["Answer record on this site", "Yes, for each date", "No, there is nothing shared to record"] }
+        ]
+      }
+    },
+    {
+      "id": "unlimited-answers",
+      "title": "Are there Unlimited answers here?",
+      "body": "No, and any page claiming a full list is guessing. Because every Unlimited round deals its own seven prompts, there is no one set of answers to publish. What you can use is the scoring rule: the same names earn the same blocks in Unlimited as in the Daily, so the archive of past Daily answers shows which names dug deepest for each prompt."
+    },
+    {
+      "id": "using-the-archive-in-unlimited",
+      "title": "Using the archive while you play Unlimited",
+      "body": "Open a past day, open only the prompt you are stuck on, and you see the names that dug deepest for it. Type one of those in your Unlimited round and it earns the same blocks it did in the Daily.",
+      "closing": "The names that dug deepest in the Daily dig just as deep in Unlimited."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Minellion Unlimited free?",
+      "answer": "Yes. It is a mode of the game at minellion.io, played in the browser. This site is free too and needs no sign-in."
+    },
+    {
+      "question": "Do Unlimited answers count toward the Daily?",
+      "answer": "No. The Daily is its own round, once per UTC date. Unlimited rounds are separate practice."
+    },
+    {
+      "question": "Why does a name score differently in Unlimited than it did in the Daily?",
+      "answer": "The blocks a name earns depend on how many players typed it, so the count can move between days and modes. Check you spelled the name the same way; if a record here looks wrong, send a correction through the contact page."
+    }
+  ]
+}

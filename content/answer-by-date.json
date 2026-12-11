@@ -1,0 +1,57 @@
+{
+  "title": "Minellion Answers by Date: Every Recorded Day",
+  "description": "The Minellion answers directory: every recorded day since the archive began, each opening its own page with all 7 prompts collapsed.",
+  "h1": "Minellion Answers by Date",
+  "heroText": "Every recorded day of the daily, in one directory. Pick a date to open its page, where all seven prompts wait collapsed until you tap the one you need.",
+  "ctas": [
+    {
+      "label": "See today's answers",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "date-archive",
+      "title": "Every day, newest first",
+      "body": "The list below is the whole archive, newest day first. Each date opens its own answer record page (/answers/{slug}/) with that day's seven prompts, rarity tier and points, all collapsed by default. The archive starts on 11 December 2026 and gains one day per update; no day here is a guess or a placeholder."
+    },
+    {
+      "id": "no-spoiler-promise",
+      "title": "No spoilers until you ask",
+      "body": "The whole point of this minellion past answers archive is that you choose what to see. Every day's seven prompts start collapsed. Only when you open one does it reveal the names that dug deepest and the blocks they earned — so you can check the prompt you're stuck on without seeing the rest."
+    },
+    {
+      "id": "how-records-are-made",
+      "title": "How each record is made",
+      "body": "The owner completes the day's dig on minellion.io, then copies the names and blocks dug from the official results page. The record is published after the 00:00 UTC prompt change, and the previous day's answers join the archive above. That is how every minellion previous answers entry here is a real record of a real run, not a guess."
+    },
+    {
+      "id": "which-game-this-covers",
+      "title": "Which game these answers belong to",
+      "body": "This site is unofficial. These minellion all answers records correspond only to minellion.io, the original game. minellion.org and other same-name sites score differently, so the answers here do not carry over to them."
+    },
+    {
+      "id": "browse-the-archive",
+      "title": "Browse the archive",
+      "body": "You've read how it works — now pick a date and open the prompts you need."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I see yesterday's answers?",
+      "answer": "Yes. Yesterday's record sits near the top of the archive above, with its seven prompts collapsed. Open its date to reach the answer record page, then expand only the prompts you want."
+    },
+    {
+      "question": "Why are the answers hidden?",
+      "answer": "So nothing is spoiled. You choose which prompts to open and only then see the names and blocks dug; the rest of the day stays collapsed."
+    },
+    {
+      "question": "Are these the official answers?",
+      "answer": "No. This site is unofficial. The answers are copied from the official results page on minellion.io after the 00:00 UTC prompt change, and they correspond only to that game — not to minellion.org or other same-name sites."
+    },
+    {
+      "question": "Where can I read how the blocks are scored?",
+      "answer": "On the scoring guide, which walks through the seven prompts, the clock, and the block tiers."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Mineillion: Minellion Answers for the Common Misspelling",
+  "description": "Mineillion is a common misspelling of Minellion, the Minecraft daily digging game. You are in the right place: today's seven answers, the archive by date, and how the name is spelled.",
+  "h1": "Mineillion (Minellion): today's answers",
+  "heroText": "Mineillion is Minellion: a common misspelling of the name of the Minecraft daily digging game. The answers you were looking for are here, collapsed so nothing is spoiled.",
+  "sections": [
+    {
+      "id": "mineillion-is-minellion",
+      "title": "Mineillion is Minellion",
+      "body": "The game is spelled Minellion, at minellion.io. Its own FAQ lists Mineillion, Minelion, Minemillion and Minillion as common spellings of the same name. If you searched mineillion answer today, mineillion unlimited or mineillion infinite, you meant this game.",
+      "items": [
+        { "title": "Mineillion", "body": "The most common misspelling, with the double i of million." },
+        { "title": "Minelion", "body": "One l, one i." },
+        { "title": "Minemillion and Minillion", "body": "Other spellings the game's FAQ lists for the same name." }
+      ]
+    },
+    {
+      "id": "today-mineillion-answers",
+      "title": "Today's Mineillion answers",
+      "body": "The home page lists the seven prompts of today's Daily in order, each collapsed. Tap the one you are stuck on and the names that dug deepest appear with their blocks and tier. It is free and needs no sign-in."
+    },
+    {
+      "id": "past-mineillion-answers",
+      "title": "Past Mineillion answers",
+      "body": "The official site keeps no spoiler archive, so this site does. Every recorded day has its own page with all seven prompts, collapsed, filed newest first.",
+      "closing": "Today's seven prompts are on the home page, collapsed until you open them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Mineillion a different game from Minellion?",
+      "answer": "No. There is one game, spelled Minellion, and Mineillion is how it is often misspelled in search."
+    },
+    {
+      "question": "Where are today's Mineillion answers?",
+      "answer": "On the home page: all seven prompts for today's Daily, collapsed by default."
+    },
+    {
+      "question": "Where are yesterday's Mineillion answers?",
+      "answer": "In the answers archive, newest first. Open the date, then open only the prompt you want."
+    }
+  ]
+}

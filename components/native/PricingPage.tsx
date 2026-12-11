@@ -3,6 +3,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section, Plans, PlanCard, Faq, Points, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
+import { TrustLine } from "@/components/native/TrustLine";
 
 /** Pricing: the one paid plan beside the free one, what separates them, then the questions. */
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
@@ -33,6 +34,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               />
             ))}
           </Plans>
+          <TrustLine />
         </Section>
         {compare?.table ? (
           <Section id={compare.id} title={compare.title} lead={compare.body} band>

@@ -142,6 +142,60 @@
       ]
     },
     {
+      "id": "offer",
+      "title": "What it costs",
+      "body": "Everything on this site is free and needs no sign-in: today's answers, the archive and the scoring guide. The one paid plan, Remove Ads at $5 paid once, is not on sale yet.",
+      "items": []
+    },
+    {
+      "id": "demand-evidence",
+      "title": "Why this site exists",
+      "body": "The keyword planners show Minellion as unindexed. That is the vacuum of a new word, not a lack of searches, and the real demand shows elsewhere.",
+      "items": [
+        {
+          "title": "Unindexed only since 2026-12-01",
+          "body": "The word is too new for the planners to have collected it. Unindexed since 1 December 2026 does not mean nobody searches it."
+        },
+        {
+          "title": "Five sites built pages for it",
+          "body": "Five sites have already published pages aimed at the word, which nobody does for a term without searches."
+        },
+        {
+          "title": "Google Trends",
+          "body": "The term is climbing out of the Minecraft root word in Google Trends: interest is rising, not flat."
+        },
+        {
+          "title": "minellion.io's first month",
+          "body": "minellion.io reached about 2.1 million visits in its first month."
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": "Three risks with daily games",
+      "body": "A daily game site is a bet on a word that may not last. These are the risks, stated plainly.",
+      "items": [
+        {
+          "title": "Short life cycle",
+          "body": "Daily games fade fast. The second and third theme are held ready, so the same answer page can move to a new game when this one cools."
+        },
+        {
+          "title": "The head term is taken",
+          "body": "The main word minellion is held by minellion.io, which outranks this site. The home page is aimed at the long tail, Minellion Answer Today, not at the head term."
+        },
+        {
+          "title": "Monetisation not yet researched",
+          "body": "How these three sites earn money has not been researched, so no paid plan is on sale here yet."
+        }
+      ]
+    },
+    {
+      "id": "more-ways-in",
+      "title": "Misspelled it, or after another mode?",
+      "body": "These pages answer the other ways the game is searched for.",
+      "items": []
+    },
+    {
       "id": "back-to-the-dig",
       "title": "Back to the dig",
       "body": "Open today's seven answers, one at a time."

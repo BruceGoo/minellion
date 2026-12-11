@@ -1,7 +1,7 @@
 {
-  "title": "Minellion Answers by Date: Past Daily Answers, No Spoilers",
+  "title": "Minellion Answers Archive: Every Recorded Day, Newest First",
   "description": "Browse Minellion answers by date: all 7 prompts of every recorded day, collapsed by default so nothing is spoiled until you open it. New records added daily.",
-  "h1": "Minellion Answers by Date",
+  "h1": "Minellion Answers Archive",
   "heroText": "The minellion answers archive, newest first. Every recorded day lists its seven prompts collapsed, so the deepest names and blocks dug stay hidden until you open the prompt you want to see.",
   "ctas": [
     {
@@ -13,7 +13,7 @@
     {
       "id": "date-archive",
       "title": "The minellion answers archive",
-      "body": "Every recorded day sits here, newest first, each linking to its own answer record page (/answer/{slug}/). Today's record comes first: its seven prompts are listed with the answers collapsed. If today's record is not out yet, this space says so plainly and shows the countdown to the next update — never placeholder answers. Open a day, then open only the prompts you want; the deepest names and blocks dug reveal when you do."
+      "body": "Every recorded day sits here, newest first, each linking to its own answer record page (/answers/{slug}/). Today's record comes first: its seven prompts are listed with the answers collapsed. If today's record is not out yet, this space says so plainly and shows the countdown to the next update — never placeholder answers. Open a day, then open only the prompts you want; the deepest names and blocks dug reveal when you do."
     },
     {
       "id": "no-spoiler-promise",

@@ -1,0 +1,54 @@
+{
+  "title": "Minellion vs Krillion: The Same Game Underneath, a Different Theme",
+  "description": "Minellion against Krillion: what stays the same underneath (seven prompts, 25 seconds, blocks and tiers), what changes with the Minecraft theme, and how one game becomes many themes.",
+  "h1": "Minellion vs Krillion",
+  "heroText": "Minellion is Krillion with a Minecraft theme: the same seven-prompt dig under a different set of things to name. This page sets the two side by side, so you know which answers carry over and which do not.",
+  "sections": [
+    {
+      "id": "same-game-underneath",
+      "title": "The same game underneath",
+      "body": "Both games ask you to name things that as few other players as possible will think of, and pay in blocks for how rarely your answer is chosen. Short-lived daily games live on this loop, not on their theme.",
+      "items": [
+        { "title": "Seven prompts a round", "body": "Each round walks through seven open prompts, answered by typing a name." },
+        { "title": "A short clock", "body": "Each prompt gives 25 seconds to answer." },
+        { "title": "Rarer digs deeper", "body": "A name fewer players typed earns more blocks." },
+        { "title": "Six tiers", "body": "One in a Minellion 30, Mythic 20 to 25, Legendary 16 to 19, Rare 12 to 15, Uncommon 8 to 11, Basic 5 to 7." }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "title": "What changes",
+      "body": "The theme changes what you are naming, and with it every answer. A Krillion answer is no use in Minellion, and the reverse.",
+      "table": {
+        "caption": "Krillion against Minellion",
+        "columns": ["", "Krillion", "Minellion"],
+        "rows": [
+          { "cells": ["World", "Its own", "Minecraft"] },
+          { "cells": ["Prompts name", "Krillion's own things", "Blocks, mobs, items, biomes, structures, tools, enchantments"] },
+          { "cells": ["Answers carry over", "No", "No"] },
+          { "cells": ["Rules and scoring", "The shared loop", "The shared loop"] }
+        ]
+      }
+    },
+    {
+      "id": "one-template-many-themes",
+      "title": "One template, many themes",
+      "body": "Because the loop does not depend on the theme, the game can be copied to other themes once it runs. The makers' own site already carries sibling games of the same family, each a theme on the shared loop. For players this means a daily answer page built for one of them, like this one, can be built the same way for the next.",
+      "closing": "Today's Minellion answers are the same seven-prompt dig, with a Minecraft theme."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Minellion made by the people who made Krillion?",
+      "answer": "This site is an unofficial fan record and does not speak for either game's makers. Minellion follows Krillion's rules closely enough that its play is the same loop under a Minecraft theme."
+    },
+    {
+      "question": "Do Krillion answers work in Minellion?",
+      "answer": "No. Minellion's prompts ask for Minecraft blocks, mobs, items, biomes, structures, tools and enchantments, so the answers are different. Use today's Minellion answers on the home page."
+    },
+    {
+      "question": "Which one should I play?",
+      "answer": "Whichever theme you know better: the rarer your answers, the deeper you dig. If you know Minecraft, start with Minellion."
+    }
+  ]
+}

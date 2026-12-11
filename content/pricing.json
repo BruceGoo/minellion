@@ -65,7 +65,7 @@
     {
       "id": "trust-line",
       "title": "Before you pay",
-      "body": "Checkout is handled by Stripe, a mainstream payment provider. Your card details go to Stripe, not to this site."
+      "body": "Sales are paused on this site: there is no checkout, no sign-in and nothing to pay. When Remove Ads goes on sale, checkout will be handled by a mainstream payment provider and your card details will go there, not to this site."
     }
   ],
   "faq": [

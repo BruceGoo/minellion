@@ -5,6 +5,7 @@ import { HeroTool, Section, Closing, Faq, Points, inline } from "@/components/La
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
 import { dayWords } from "@/lib/minellion-record";
+import { TrustLine } from "@/components/native/TrustLine";
 
 /** The home: the day's record is the page, set in a shaft of sky and grass. */
 export default function HomePage({ route, content, config }: NativeRouteProps) {
@@ -59,12 +60,33 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
                 action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
             );
           }
+          if (s.id === "offer") {
+            return (
+              <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+                <TrustLine />
+                <p><Link href="/pricing/">See the free and paid plans</Link></p>
+              </Section>
+            );
+          }
+          if (s.id === "more-ways-in") {
+            return (
+              <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+                <ul>
+                  <li><Link href="/mineillion/">Mineillion: the common misspelling of Minellion</Link></li>
+                  <li><Link href="/unlimited/">Minellion Unlimited</Link></li>
+                  <li><Link href="/infinite/">Minellion Infinite</Link></li>
+                  <li><Link href="/vs-krillion/">Minellion vs Krillion</Link></li>
+                  <li><Link href="/answers/">The answers archive by date</Link></li>
+                </ul>
+              </Section>
+            );
+          }
           if (s.id === "todays-answers") {
             return (
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
                 {list}
                 {s.table ? copyTable(s.table) : null}
-                <p><Link href="/answer/">Minellion answers by date: every recorded day, collapsed</Link></p>
+                <p><Link href="/answers/">Minellion answers by date: every recorded day, collapsed</Link></p>
               </Section>
             );
           }
