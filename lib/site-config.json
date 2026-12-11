@@ -132,7 +132,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Minellion Answer Today Pricing",
-      "description": "Remove ads from Minellion Answer Today with one payment and no stated monthly usage cap. The answers stay free; this page shows the one plan and what it changes.",
+      "description": "The answers on Minellion Answer Today are free and need no sign-in. Remove Ads is coming soon: one payment that takes the advertising off every answer page.",
       "index": false,
       "canonical": "/pricing/",
       "navLabel": "Minellion Answer Today Pricing",
@@ -979,11 +979,11 @@
           "href": "/contact/"
         },
         {
-          "label": "Unlimited mode, explained",
+          "label": "About the game's Unlimited mode",
           "href": "/unlimited/"
         },
         {
-          "label": "Infinite mode, explained",
+          "label": "About the game's Infinite mode",
           "href": "/infinite/"
         },
         {
