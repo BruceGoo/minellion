@@ -8,14 +8,6 @@
       "label": "Reveal today's answers",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Remove ads for $5",
-      "href": "/",
-      "primary": false,
-      "action": "checkout",
-      "product": "no-ads",
-      "provider": "stripe"
     }
   ],
   "sections": [

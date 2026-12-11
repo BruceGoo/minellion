@@ -7,10 +7,7 @@
     {
       "label": "Remove ads",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "remove-ads",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [

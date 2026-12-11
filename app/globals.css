@@ -157,7 +157,7 @@
 .skip-link:focus { top: 12px; }
 .site-header { background: var(--sky); border-bottom: 3px solid var(--text); position: relative; z-index: 10; }
 .site-header-row {
-  max-width: 1200px; margin: 0 auto; padding: 0 20px; min-height: 64px;
+  max-width: 1240px; margin: 0 auto; padding: 0 20px; min-height: 64px;
   display: flex; align-items: center; gap: 24px;
 }
 .site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; min-height: 44px; }
@@ -197,7 +197,7 @@
 
 .site-footer { background: var(--surface-alt); border-top: 3px solid var(--text); margin-top: 64px; }
 .site-footer-grid {
-  max-width: 1200px; margin: 0 auto; padding: 40px 20px 16px;
+  max-width: 1240px; margin: 0 auto; padding: 40px 20px 16px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
 }
 .site-footer-title { margin: 0 0 10px; font-family: "Chakra Petch", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 17px; }
