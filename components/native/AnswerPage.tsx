@@ -21,8 +21,8 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
             {s.body ? <p>{s.body}</p> : null}
             {s.id === "date-archive" ? (
               <ul>
-                <li><Link href="/unlimited/">Minellion Unlimited</Link></li>
-                <li><Link href="/infinite/">Minellion Infinite</Link></li>
+                <li><Link href="/unlimited/">Minellion Unlimited, the game's repeatable mode</Link></li>
+                <li><Link href="/infinite/">Minellion Infinite, the game's endless mode</Link></li>
                 <li><Link href="/vs-krillion/">Minellion vs Krillion</Link></li>
               </ul>
             ) : null}

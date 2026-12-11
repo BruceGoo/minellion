@@ -73,8 +73,8 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
                 <ul>
                   <li><Link href="/mineillion/">Mineillion: the common misspelling of Minellion</Link></li>
-                  <li><Link href="/unlimited/">Minellion Unlimited</Link></li>
-                  <li><Link href="/infinite/">Minellion Infinite</Link></li>
+                  <li><Link href="/unlimited/">Minellion Unlimited, the game's repeatable mode</Link></li>
+                  <li><Link href="/infinite/">Minellion Infinite, the game's endless mode</Link></li>
                   <li><Link href="/vs-krillion/">Minellion vs Krillion</Link></li>
                   <li><Link href="/answers/">The answers archive by date</Link></li>
                 </ul>
