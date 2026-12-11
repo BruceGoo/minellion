@@ -84,6 +84,89 @@ async function entitlements(env, sub) {
   return { tier: ads_removed ? "no-ads" : "free", ads_removed };
 }
 
+// Names only the Worker's own code may write (owner-accounts.md): a browser's report of them is no payment.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_KEEP = 90 * 24 * 60 * 60 * 1000;
+
+/** The event's props: a small object of short scalar values and nothing a visitor typed. */
+function cleanProps(value) {
+  const out = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [k, v] of Object.entries(value).slice(0, 20)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/i.test(k)) continue;
+    if (typeof v === "number" && Number.isFinite(v)) out[k] = Math.round(v * 1000) / 1000;
+    else if (typeof v === "boolean") out[k] = v;
+    else if (typeof v === "string" && v.length <= 80 && !/@|\b(E\d{4,})\b/.test(v)) out[k] = v;
+  }
+  return out;
+}
+
+/** The visit's id, only in the "session" mode as the page sent it; empty otherwise. */
+function sidOf(body, env) {
+  const mode = env.SHIPSITE_MEASUREMENT_MODE ?? "aggregate";
+  const sid = String(body?.sid ?? "");
+  return mode === "session" && /^[0-9a-f]{16}$/.test(sid) ? sid : "";
+}
+
+/**
+ * The site's one write into shipsite_events (owner-accounts.md, Events): id "evt_" + 16 hex from the page, "evs_" +
+ * 16 hex from the Worker itself (payments). D1 bound as DB is the record; without one (the account is at its free D1
+ * limit) the same row is an object in CONTACT_STORE, read back by listEvents.
+ */
+export async function recordEvent(env, { name, path, props, sid = "", worker = false, qa = false }) {
+  if (!EVENT_NAME.test(name) || !path?.startsWith("/")) return false;
+  const occurredAt = new Date().toISOString();
+  const id = `${worker ? "evs_" : "evt_"}${randomBytes(8).toString("hex")}`;
+  const row = { id, name, path, props: JSON.stringify(cleanProps(props)), occurred_at: occurredAt, sid: sid ? sha256(sid) : "", ...(qa ? { qa: 1 } : {}) };
+  if (env.DB) {
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events(id, name, path, props, occurred_at, sid) VALUES(?, ?, ?, ?, ?, ?)").bind(row.id, row.name, row.path, row.props, row.occurred_at, row.sid).run();
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - EVENT_KEEP).toISOString()).run().catch(() => {});
+      return true;
+    } catch {
+      /* falls through to the bucket */
+    }
+  }
+  const store = env.CONTACT_STORE;
+  if (!store) return false;
+  try {
+    await store.put(`events/${occurredAt.slice(0, 7)}/${occurredAt}-${id}.json`, JSON.stringify(row), { customMetadata: { name, occurred_at: occurredAt } });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Every stored event, newest last: D1's rows, or the bucket's objects. */
+export async function listEvents(env) {
+  if (env.DB) {
+    try {
+      const rows = await env.DB.prepare("SELECT id, name, path, props, occurred_at, sid FROM shipsite_events ORDER BY occurred_at DESC LIMIT 5000").all();
+      if (rows.success) return rows.results;
+    } catch {
+      /* falls through to the bucket */
+    }
+  }
+  const store = env.CONTACT_STORE;
+  const out = [];
+  if (store) {
+    try {
+      for (const page of paginate(store, "events/", 500)) {
+        for (const obj of page.objects ?? []) {
+          if (Date.now() - Date.parse(obj.customMetadata?.occurred_at ?? "") > EVENT_KEEP) {
+            await store.delete(obj.key);
+            continue;
+          }
+          const body = await obj.json().catch(() => null);
+          if (body) out.push(body);
+        }
+      }
+    } catch {}
+  }
+  return out.sort((a, b) => b.occurred_at.localeCompare(a.occurred_at));
+}
+
 function siteUrl(request, env) {
   const origin = env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
   return origin.replace(/\/$/, "");
@@ -190,6 +273,8 @@ export async function handleApiRequest(request, env) {
     });
     if (!session?.ok) return json({ error: "checkout_failed" }, 502);
     const sessionData = await session.json();
+    // The event record: checkout when the provider's checkout is made (probe: 1 for Shipsite's own check).
+    await recordEvent(env, { name: "checkout", path: "/pricing/", props: { plan: "no-ads", ...(request.headers.get("x-shipsite-probe") ? { probe: 1 } : {}) }, worker: true, sid: sidOf({ sid: url.searchParams.get("sid") }, env) });
     const orderId = randomUUID();
     await db.prepare("INSERT OR REPLACE INTO pay_orders(id, google_sub, stripe_session_id, status, created_at) VALUES(?, ?, ?, 'created', ?)")
       .bind(orderId, user.sub, sessionData.id, nowSeconds())
@@ -230,6 +315,8 @@ export async function handleApiRequest(request, env) {
       const session = event.data?.object ?? {};
       const sub = session.metadata?.google_sub;
       if (sub) {
+        // The event record: purchase once per paid checkout, after the provider confirmed it (test: true in test mode).
+        await recordEvent(env, { name: "purchase", path: "/pricing/", props: { plan: "no-ads", amount_usd: 5, test: env.SHIPSITE_ENVIRONMENT === "preview" }, worker: true, sid: sidOf({ sid: session.metadata?.shipsite_sid }, env) });
         await db.prepare("INSERT OR REPLACE INTO pay_entitlements(google_sub, ads_removed, purchased_at) VALUES(?, 1, ?)").bind(sub, nowSeconds()).run();
         await db.prepare("UPDATE pay_orders SET status = 'paid' WHERE stripe_session_id = ?").bind(session.id ?? "").run();
       }
@@ -261,6 +348,26 @@ export async function handleApiRequest(request, env) {
     if (!portalRes?.ok) return json({ error: "portal_failed" }, 502);
     const portal = await portalRes.json();
     return Response.redirect(portal.url, 303);
+  }
+
+  // ---- events (the site's event record) ----
+  if (path === "/api/_site/events" && method === "POST") {
+    // Rate limiting needs the D1 binding; without one the route still records (the payload is capped by its shape).
+    if (env.DB && (await rateLimited(env.DB, "events", clientIp(request), 120, 60))) return json({ error: "rate_limited" }, 429);
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "invalid_json" }, 400);
+    }
+    const name = String(body?.name ?? "");
+    const pathname = String(body?.path ?? "");
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || !pathname.startsWith("/") || pathname.length > 200) return json({ error: "invalid_event" }, 400);
+    // A payment is written by the payment webhook only, from what the provider confirmed (owner-accounts.md).
+    if (WORKER_ONLY_EVENTS.has(name)) return json({ error: "worker_only_event" }, 400);
+    const props = cleanProps(body?.props);
+    const ok = await recordEvent(env, { name, path: pathname, props, sid: sidOf(body, env), qa: request.headers.get("x-shipsite-qa-visit") ? 1 : 0 });
+    return ok ? json({ ok: true }) : json({ error: "store_unavailable" }, 503);
   }
 
   // ---- contact ----

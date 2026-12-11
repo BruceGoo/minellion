@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatMessage } from "@/lib/ui-strings";
+import { reportAnswerReport } from "@/lib/site-events";
 
 type Strings = Record<string, string>;
 
@@ -38,6 +39,10 @@ export function ContactForm({ t }: { t: Strings }) {
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json()) as { sent?: boolean };
       if (!data.sent) throw new Error("not-stored");
+      if (typeof window !== "undefined") {
+        const q = new URLSearchParams(window.location.search);
+        if (q.get("date") && q.get("prompt")) reportAnswerReport(q.get("date") ?? "", q.get("prompt") ?? "", true);
+      }
       setState("sent");
       setMessage("");
       form.reset();

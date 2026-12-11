@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
+import { reportArchiveOpen, reportAnswerReport, reportTaskComplete, reportTaskStart } from "@/lib/site-events";
 import { PROMPT_CATEGORIES, TIERS, tierFor, type DayRecord } from "@/lib/minellion-record";
 
 type Loaded =
@@ -115,6 +116,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
     const record = cleanRecord(await fetchJson(`/records/${date}.json`), date);
     if (record) {
       setShown(date);
+      reportArchiveOpen(date);
       document.getElementById("dig")?.scrollIntoView({ block: "start", behavior: "smooth" });
     }
   };
@@ -151,7 +153,13 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                   data-prompt-index={i}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  onClick={() => setOpen(isOpen ? null : i)}
+                  onClick={() => {
+                    if (!isOpen) {
+                      reportTaskStart(i + 1);
+                      if (p.answers.length) reportTaskComplete(i + 1, p.answers.length);
+                    }
+                    setOpen(isOpen ? null : i);
+                  }}
                 >
                   <span className="dig-row-n">{formatNumber(i + 1, "en")}</span>
                   <span className="dig-row-name">{p.prompt}</span>
@@ -178,7 +186,7 @@ export function TodaysDig({ t, contactHref }: { t: UiStrings; contactHref: strin
                     ) : (
                       <p className="dig-panel-empty">{t.digNotOut}</p>
                     )}
-                    <a className="dig-report" href={`${contactHref}?date=${encodeURIComponent(shownDate ?? "")}&prompt=${encodeURIComponent(p.prompt)}`}>{t.digReport}</a>
+                    <a className="dig-report" onClick={() => reportAnswerReport(shownDate ?? "", p.prompt, false)} href={`${contactHref}?date=${encodeURIComponent(shownDate ?? "")}&prompt=${encodeURIComponent(p.prompt)}`}>{t.digReport}</a>
                   </div>
                 ) : null}
               </li>
