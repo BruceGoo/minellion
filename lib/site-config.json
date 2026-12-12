@@ -958,5 +958,7 @@
       "own_domain",
       "google_sign_in"
     ]
-  }
+  },
+  "attribution": false,
+  "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }
