@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
@@ -42,7 +41,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     </div>
   );
 
-
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
@@ -62,7 +60,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
                 {list}
                 {s.table ? copyTable(s.table) : null}
-                <p><Link href="/answer/">Minellion answers by date: every recorded day, collapsed</Link></p>
+                <p>
+                  <Link href="/answer/">Minellion answers by date: every recorded day, collapsed</Link>
+                </p>
               </Section>
             );
           }
@@ -70,7 +70,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <Section key={s.id} id={s.id} title={s.title} lead={s.body} band
               aside={image?.src ? (
                 <figure className="dig-figure">
-                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={image.src ?? ""} alt={image.alt ?? ""} width={640} height={960} loading="lazy" />
                   {image.credit ? <figcaption>{image.credit}</figcaption> : null}
                 </figure>
