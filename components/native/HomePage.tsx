@@ -5,10 +5,12 @@ import { HeroTool, Section, Closing, Faq, Points, inline } from "@/components/La
 import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
 import { dayWords } from "@/lib/minellion-record";
+import { latestStaticRecord } from "@/lib/static-records";
 
 /** The home: the day's record is the page, set in a shaft of sky and grass. */
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const initial = latestStaticRecord();
   const contactHref = config.routes.some((r) => r.path === "/contact") ? "/contact/" : "/";
   type Row = { cells?: string[]; sourceUrl?: string };
   type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
@@ -48,7 +50,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <main id="main">
         <div className="sky-band dig-stage">
           <HeroTool id="todays-dig" title={content.h1} intro={content.heroText}>
-            <TodaysDig t={t} contactHref={contactHref} />
+            <TodaysDig t={t} contactHref={contactHref} initial={initial ?? undefined} />
           </HeroTool>
         </div>
 
