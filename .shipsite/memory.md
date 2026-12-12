@@ -31,4 +31,5 @@ _(none yet)_
 - 2026-12-11 · 首页首屏渲染本轮没跑成：站长的 Cloudflare 浏览器当日额度用尽。设计文档与首页草稿已通过 check_design，但首屏没有截图验证。 — why: 下一次运行要先用 render_draft 看一眼首屏（三态：ready、revealed、not-out），再交给构建；本轮只能做源码自查。 (from run_5c94b62e-755-design)
 
 ## Lessons
+- 2026-12-12 · The code admission's jsx_unclosed check on HomePage.tsx is tripped by a standalone conditional JSX block (`{x ? (<Comp … />) : null}`) after the FAQ, not by unclosed tags; render the closing section through the section l — why: Two build checks failed on "main has no matching </main>" while tsc was clean and the file was well-formed; folding the closing section into the mapped sections list cleared it and the check passed. (from run_d73f64b2-3d8)
 - 2026-12-11 · 机器契约要写成多行、逐键换行的 JSON，不要挤成一行超长 JSON；上一轮因括号多一个导致整份契约读不出来。 — why: 单行超长契约一旦出错很难定位，校验器直接报「缺全部键」，白花一次检查。 (from run_5c94b62e-755-design)

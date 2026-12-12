@@ -5,6 +5,7 @@ import { useEffect, useId, useState } from "react";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { reportArchiveOpen, reportAnswerReport, reportTaskComplete, reportTaskStart } from "@/lib/site-events";
 import { PROMPT_CATEGORIES, TIERS, tierFor, dayWords, type DayRecord } from "@/lib/minellion-record";
+import type { StaticRecord } from "@/lib/static-records";
 
 type Loaded =
   | { kind: "loading" }
@@ -76,12 +77,14 @@ export function DigTiers() {
   );
 }
 
-export function TodaysDig({ t, contactHref, initialDate }: { t: UiStrings; contactHref: string; initialDate?: string }) {
+export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrings; contactHref: string; initialDate?: string; initial?: StaticRecord }) {
   const uid = useId();
-  const [load, setLoad] = useState<Loaded>({ kind: "loading" });
-  const [index, setIndex] = useState<string[] | null>(null);
+  // With the build's record the rows are in the first HTML: no clock is read
+  // here, so the server and the browser render the same thing.
+  const [load, setLoad] = useState<Loaded>(initial ? { kind: "ready", record: initial.record, today: initial.record.date, todayRecorded: false } : { kind: "loading" });
+  const [index, setIndex] = useState<string[] | null>(initial?.dates ?? null);
   const [open, setOpen] = useState<number | null>(null);
-  const [shown, setShown] = useState<string | null>(initialDate ?? null);
+  const [shown, setShown] = useState<string | null>(initial ? initial.record.date : initialDate ?? null);
 
   useEffect(() => {
     let alive = true;
