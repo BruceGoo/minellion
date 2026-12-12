@@ -49,16 +49,11 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
           </HeroTool>
         </div>
 
-        {sections.map((s) => {
+        {/* The questions come before the closing section, so the page ends back at the dig. */}
+        {sections.filter((s) => s.id !== "back-to-the-dig").map((s) => {
           const list = s.items?.length
             ? <Points key="l" items={s.items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
             : null;
-          if (s.id === "back-to-the-dig") {
-            return (
-              <Closing key={s.id} id={s.id} title={s.title} line={s.body}
-                action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
-            );
-          }
           if (s.id === "todays-answers") {
             return (
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
@@ -85,6 +80,10 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}><Faq items={content.faq} /></Section>
         ) : null}
+        {sections.filter((s) => s.id === "back-to-the-dig").map((s) => (
+          <Closing key={s.id} id={s.id} title={s.title} line={s.body}
+            action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
+        ))}
       </main>
       <SiteFooter route={route} content={content} config={config} />
     </>

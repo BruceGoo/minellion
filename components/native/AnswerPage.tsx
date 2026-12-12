@@ -1,6 +1,6 @@
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Faq, Closing } from "@/components/Layout";
+import { HeroTool, Section, Faq, Closing } from "@/components/Layout";
 import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { dayWords } from "@/lib/minellion-record";
@@ -14,14 +14,16 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
     <>
       <SiteHeader route={route} content={content} config={config} />
       <main id="main" className="pricing-main">
-        <Section id="answers" level={1} title={content.h1} lead={content.heroText} />
+        {/* The tool is the first screen, right under its H1; the archive's lead sits under it. */}
+        <div className="sky-band dig-stage">
+          <HeroTool id="answers" title={content.h1} intro={content.heroText}>
+            <TodaysDig t={t} contactHref="/contact/" />
+          </HeroTool>
+        </div>
         {sections.map((s, i) => (
           <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}
             aside={s.id === "date-archive" ? <DigTiers /> : undefined}>
             {s.body ? <p>{s.body}</p> : null}
-            {s.id === "date-archive" ? (
-              <TodaysDig t={t} contactHref="/contact/" />
-            ) : null}
             {s.id === "browse-the-archive" ? (
               <ul>
                 <li><Link href="/">Today's Minellion answers</Link></li>
@@ -31,11 +33,7 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
             ) : null}
           </Section>
         ))}
-        {content.faq?.length ? (
-          <Section id="questions" title={t.faqHeading} band={sections.length % 2 === 0}>
-            <Faq items={content.faq} />
-          </Section>
-        ) : null}
+        {/* The questions come last, so the page ends back at the dig. */}
         <Section id="related" title="Beside the archive">
           <ul>
             <li><Link href="/">Minellion Answer Today: today's seven answers, collapsed</Link></li>
@@ -43,9 +41,14 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
             <li><Link href="/contact/">Send a correction</Link></li>
           </ul>
         </Section>
+        {content.faq?.length ? (
+          <Section id="questions" title={t.faqHeading} band={sections.length % 2 === 1}>
+            <Faq items={content.faq} />
+          </Section>
+        ) : null}
         <Closing id="back-to-the-dig" title="Back to today's dig"
           line="Open today's seven answers one prompt at a time."
-          action={<Link className="button" href="/">See today's answers</Link>} />
+          action={<Link className="ss-primary dig-closing" href="#dig">Open today's answers</Link>} />
       </main>
       <SiteFooter route={route} config={config} />
     </>
