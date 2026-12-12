@@ -11,8 +11,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const contactHref = config.routes.some((r) => r.path === "/contact") ? "/contact/" : "/";
   type Row = { cells?: string[]; sourceUrl?: string };
-type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
-const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
+  type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
+  const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
+  // The closing section renders last, after the questions, so the page ends back at the tool.
+  const closingSection = sections.find((s) => s.id === "back-to-the-dig");
+  const bodySections = [...sections.filter((s) => s.id !== "back-to-the-dig"), ...(closingSection ? [closingSection] : [])];
   const fallbackImage = (config as { ogImage?: string }).ogImage;
   const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image
     ?? (fallbackImage ? { src: fallbackImage, alt: "Copying the day's recorded answers from the Minellion Answer Today page" } : undefined);
@@ -49,7 +52,7 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
           </HeroTool>
         </div>
 
-        {sections.map((s) => {
+        {bodySections.map((s) => {
           const list = s.items?.length
             ? <Points key="l" items={s.items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
             : null;
