@@ -22,6 +22,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image
     ?? (fallbackImage ? { src: fallbackImage, alt: "Copying the day's recorded answers from the Minellion Answer Today page" } : undefined);
   const revealLabel = content.ctas?.find((c) => c.href === "/")?.label ?? content.ctas?.[0]?.label;
+  const closingAction = (
+    <Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>
+  );
 
   const copyTable = (table: CopyTable) => (
     <div className="dig-table-wrap">
@@ -84,10 +87,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}><Faq items={content.faq} /></Section>
         ) : null}
-        {closingSection ? (
-          <Closing id={closingSection.id} title={closingSection.title} line={closingSection.body}
-            action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
-        ) : null}
+        {closingSection ? <Closing id={closingSection.id} title={closingSection.title} line={closingSection.body} action={closingAction} /> : null}
       </main>
       <SiteFooter route={route} content={content} config={config} />
     </>
