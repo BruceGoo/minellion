@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { NativeRouteProps } from "@/components/native/registry";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
@@ -11,8 +12,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const contactHref = config.routes.some((r) => r.path === "/contact") ? "/contact/" : "/";
   type Row = { cells?: string[]; sourceUrl?: string };
-type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
-const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
+  type CopyTable = { caption?: string; columns?: string[]; rows?: Row[]; lastCheckedAt?: string };
+  const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
+  const bodySections = sections.filter((s) => s.id !== "back-to-the-dig");
+  const closing = sections.find((s) => s.id === "back-to-the-dig");
   const fallbackImage = (config as { ogImage?: string }).ogImage;
   const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image
     ?? (fallbackImage ? { src: fallbackImage, alt: "Copying the day's recorded answers from the Minellion Answer Today page" } : undefined);
@@ -39,6 +42,7 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
     </div>
   );
 
+
   return (
     <>
       <SiteHeader route={route} content={content} config={config} />
@@ -49,16 +53,10 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
           </HeroTool>
         </div>
 
-        {sections.map((s) => {
+        {bodySections.map((s) => {
           const list = s.items?.length
             ? <Points key="l" items={s.items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
             : null;
-          if (s.id === "back-to-the-dig") {
-            return (
-              <Closing key={s.id} id={s.id} title={s.title} line={s.body}
-                action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
-            );
-          }
           if (s.id === "todays-answers") {
             return (
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
@@ -72,7 +70,7 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
             <Section key={s.id} id={s.id} title={s.title} lead={s.body} band
               aside={image?.src ? (
                 <figure className="dig-figure">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={image.src ?? ""} alt={image.alt ?? ""} width={640} height={960} loading="lazy" />
                   {image.credit ? <figcaption>{image.credit}</figcaption> : null}
                 </figure>
@@ -84,6 +82,10 @@ const sections: { id: string; title?: string; body?: string; items?: { title?: s
 
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}><Faq items={content.faq} /></Section>
+        ) : null}
+        {closing ? (
+          <Closing id={closing.id} title={closing.title} line={closing.body}
+            action={<a className="ss-primary dig-closing" href="#dig">{revealLabel}</a>} />
         ) : null}
       </main>
       <SiteFooter route={route} content={content} config={config} />

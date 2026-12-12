@@ -196,8 +196,9 @@ export function TodaysDig({ t, contactHref, initialDate }: { t: UiStrings; conta
       ) : null}
 
       {index && index.length ? (
-        <nav className="dig-archive" aria-label={t.digArchiveHeading}>
-          <p className="dig-archive-title">{t.digArchiveHeading}</p>
+        /* The other days are used rarely: folded in one closed group, so the first screen keeps the seven prompts and the countdown only. */
+        <details className="dig-archive">
+          <summary className="dig-archive-title">{t.digArchiveHeading}</summary>
           <ul className="dig-days">
             {index.map((date) => (
               <li key={date}>
@@ -207,7 +208,7 @@ export function TodaysDig({ t, contactHref, initialDate }: { t: UiStrings; conta
               </li>
             ))}
           </ul>
-        </nav>
+        </details>
       ) : null}
     </section>
   );
