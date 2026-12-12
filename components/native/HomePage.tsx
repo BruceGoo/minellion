@@ -73,6 +73,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </Section>
             );
           }
+          if (s.id === "back-to-the-dig") {
+            return null; // rendered after the questions below, so it ends the page
+          }
           return (
             <Section key={s.id} id={s.id} title={s.title} lead={s.body} band
               aside={image?.src ? (
@@ -89,6 +92,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}><Faq items={content.faq} /></Section>
+        ) : null}
+        {closingSection ? (
+          <Closing id={closingSection.id} title={closingSection.title} line={closingSection.body}
+            action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
         ) : null}
       </main>
       <SiteFooter route={route} content={content} config={config} />
