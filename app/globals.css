@@ -31,15 +31,16 @@
 
 /* The tool itself: a bar (day and countdown), seven shaft rows, the archive. */
 .dig { width: 100%; }
+/* The day line is a caption, not a block: no fill, so the first row stays the strongest thing in the tool. */
 .dig-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 4px 16px;
-  padding: 12px 20px;
-  background: var(--surface-alt);
-  border-bottom: 2px solid var(--text);
+  padding: 12px 20px 8px;
+  background: transparent;
+  border-bottom: 1.5px solid var(--line);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
@@ -48,7 +49,19 @@
 .dig-count[data-countdown] { color: var(--muted); }
 
 .dig-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; padding: 14px 16px 4px; }
-.dig-row { margin: 0; }
+/* Each row is a button the size of its words, centred in the shaft, not a banner across it. */
+.dig-row { margin: 0; justify-self: center; min-inline-size: min(100%, 22rem); max-inline-size: 100%; }
+/* The first row is the one primary action: a solid accent fill while closed. */
+.dig .dig-row:first-child > .shaft-row:not([aria-expanded="true"]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.dig .dig-row:first-child > .shaft-row:not([aria-expanded="true"]):hover { background: #18622A; border-color: var(--accent); }
+.dig .dig-row:first-child > .shaft-row:not([aria-expanded="true"]):active { background: #124E21; }
+.dig-row:first-child > .shaft-row:not([aria-expanded="true"]) .dig-row-n { background: var(--on-accent); color: var(--accent); }
+.dig-row:first-child > .shaft-row:not([aria-expanded="true"]) .dig-row-tier { color: var(--on-accent); }
+.dig-row:first-child > .shaft-row:not([aria-expanded="true"]) .dig-row-caret { border-color: var(--on-accent); }
 .shaft-row {
   display: grid;
   grid-template-columns: auto 1fr auto auto;
@@ -225,3 +238,6 @@ main h1 { font-size: var(--text-display, clamp(2.4rem, 5vw, 3.6rem)); }
 .ss-plan[data-featured] { box-shadow: none; }
 .dig-table-wrap { overflow-x: auto; }
 .dig-table-wrap th, .dig-table-wrap td { white-space: nowrap; }
+/* The plan comparison: a row's name keeps its words on one line; the table scrolls if it must. */
+.table-wrap { max-inline-size: 100%; overflow-x: auto; }
+.table-wrap th, .table-wrap td { white-space: nowrap; }

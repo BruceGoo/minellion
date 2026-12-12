@@ -952,6 +952,7 @@
     }
   ],
   "footerNote": "Minellion Answer Today is an independent fan-made site run by its owner. It is not made by Mojang or Microsoft and is not affiliated with the people who run the game. Answers are copied by hand from each day's results screen and may be corrected through the contact page.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -959,6 +960,5 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }
