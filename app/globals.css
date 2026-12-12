@@ -102,7 +102,10 @@
 
 /* The archive of earlier digs. */
 .dig-archive { padding: 14px 16px 16px; border-top: 1.5px solid var(--line); }
-.dig-archive-title { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.dig-archive[open] > .dig-archive-title { margin: 0 0 8px; }
+.dig-archive > summary.dig-archive-title { list-style: none; display: inline-flex; min-height: 32px; align-items: center; cursor: pointer; text-decoration: underline; font-size: 15px; font-weight: 700; color: var(--text); }
+.dig-archive > summary.dig-archive-title::-webkit-details-marker { display: none; }
+.dig-archive > summary.dig-archive-title::after { content: " ▾"; }
 .dig-days { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .dig-day-link {
   min-height: 44px; padding: 0 14px; font-size: 15px;
@@ -130,6 +133,12 @@
 .dig-figure figcaption { margin-top: 8px; font-size: 15px; color: var(--muted); }
 
 .dig-closing { display: inline-flex; align-items: center; min-height: 48px; font-size: 18px; }
+
+/* Legal and pricing lists of longer points: each item reads as its own point. */
+/* Pricing's copy sits under a display-step h1: one type step up, so the pair reads as display and body. */
+.pricing-main .ss-body { font-size: var(--text-1); }
+.legal-list { display: grid; row-gap: var(--gap-related, 0.8em); }
+.legal-list > li { margin: 0; }
 
 @media (max-width: 640px) {
   .dig-bar { padding: 10px 14px; }
