@@ -139,9 +139,10 @@ export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrin
         {live ? <Countdown t={t} /> : null}
       </div>
 
-      {record ? (
-        <ol className="dig-rows">
-          {record.prompts.map((p, i) => {
+      {record ? (() => {
+        // In sight: the start row and every prompt that has an answer to reveal.
+        // Prompts still "Not out yet" are used rarely: one closed group holds them and the other days.
+        const row = (p: DayRecord["prompts"][number], i: number) => {
             const isOpen = open === i;
             const panelId = `${uid}-p${i}`;
             return (
@@ -192,17 +193,21 @@ export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrin
                 ) : null}
               </li>
             );
-          })}
-        </ol>
-      ) : load.kind === "error" ? (
-        <p className="dig-missing">{t.digStatusMissing}</p>
-      ) : null}
-
-      {index && index.length ? (
-        /* The other days are used rarely: folded in one closed group, so the first screen keeps the seven prompts and the countdown only. */
-        <details className="dig-archive">
-          <summary className="dig-archive-title">{t.digArchiveHeading}</summary>
-          <ul className="dig-days">
+        };
+        const main = record.prompts.map((p, i) => ({ p, i })).filter(({ p, i }) => i === 0 || p.answers.length > 0);
+        const rest = record.prompts.map((p, i) => ({ p, i })).filter(({ p, i }) => i !== 0 && p.answers.length === 0);
+        return (
+          <>
+            <ol className="dig-rows">
+              {main.map(({ p, i }) => row(p, i))}
+            </ol>
+            {rest.length || (index && index.length) ? (
+              <details className="dig-archive">
+                <summary className="dig-archive-title">{t.digMoreHeading}</summary>
+                {rest.length ? <ol className="dig-rows dig-rows-more">{rest.map(({ p, i }) => row(p, i))}</ol> : null}
+                {index && index.length ? <p className="dig-archive-lede">{t.digArchiveHeading}</p> : null}
+                {index && index.length ? (
+                  <ul className="dig-days">
             {index.map((date) => (
               <li key={date}>
                 <button type="button" className="dig-day-link" data-archive-day={date} aria-pressed={shownDate === date} aria-label={formatMessage(t.digArchiveLink, { date: dayWords(date) })} onClick={() => pickDay(date)}>
@@ -210,8 +215,14 @@ export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrin
                 </button>
               </li>
             ))}
-          </ul>
-        </details>
+                  </ul>
+                ) : null}
+              </details>
+            ) : null}
+          </>
+        );
+      })() : load.kind === "error" ? (
+        <p className="dig-missing">{t.digStatusMissing}</p>
       ) : null}
     </section>
   );

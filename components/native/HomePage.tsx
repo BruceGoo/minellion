@@ -17,11 +17,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const sections: { id: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; table?: CopyTable }[] = content.sections ?? [];
   // The closing section renders last, after the questions, so the page ends back at the tool.
   const closingSection = sections.find((s) => s.id === "back-to-the-dig");
-  const bodySections = [...sections.filter((s) => s.id !== "back-to-the-dig"), ...(closingSection ? [closingSection] : [])];
+  const bodySections = sections.filter((s) => s.id !== "back-to-the-dig");
   const fallbackImage = (config as { ogImage?: string }).ogImage;
   const image = (content as { image?: { src?: string; alt?: string; credit?: string } }).image
     ?? (fallbackImage ? { src: fallbackImage, alt: "Copying the day's recorded answers from the Minellion Answer Today page" } : undefined);
   const revealLabel = content.ctas?.find((c) => c.href === "/")?.label ?? content.ctas?.[0]?.label;
+  const closingAction = (
+    <Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>
+  );
 
   const copyTable = (table: CopyTable) => (
     <div className="dig-table-wrap">
@@ -58,12 +61,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           const list = s.items?.length
             ? <Points key="l" items={s.items.map((it) => ({ title: it.title, text: it.body ?? "" }))} />
             : null;
-          if (s.id === "back-to-the-dig") {
-            return (
-              <Closing key={s.id} id={s.id} title={s.title} line={s.body}
-                action={<Link className="ss-primary dig-closing" href="#dig">{revealLabel}</Link>} />
-            );
-          }
           if (s.id === "todays-answers") {
             return (
               <Section key={s.id} id={s.id} title={s.title} lead={s.body} aside={<DigTiers />}>
@@ -90,6 +87,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {content.faq?.length ? (
           <Section id="questions" title={t.faqHeading}><Faq items={content.faq} /></Section>
         ) : null}
+        {closingSection ? <Closing id={closingSection.id} title={closingSection.title} line={closingSection.body} action={closingAction} /> : null}
       </main>
       <SiteFooter route={route} content={content} config={config} />
     </>

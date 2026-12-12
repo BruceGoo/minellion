@@ -35,6 +35,7 @@ const primary = {
   digReportPrefill: "{date}, {prompt}: the recorded answer is wrong.",
   checkedOn: "Checked", sourceLink: "Source",
   digArchiveHeading: "Answer archive",
+  digMoreHeading: "More options",
   digArchiveLede: "Every recorded day, seven prompts each. New days appear as they are played.",
   digArchiveEmpty: "No archived days yet.",
   digArchiveLink: "Minellion answers for {date}",
