@@ -231,6 +231,17 @@
       "navLabel": "Answer archive",
       "lastModified": "2026-12-11",
       "canonical": "/answer/"
+    },
+    {
+      "path": "/answer/2026-12-12/",
+      "contentKey": "answer-2026-12-12",
+      "role": "tool_variant",
+      "title": "Minellion Answers 12 December 2026: All 7 Prompts",
+      "description": "The seven Minellion answers for 12 December 2026: each prompt's deepest recorded answer with blocks dug and rarity tier, collapsed so nothing is spoiled.",
+      "index": true,
+      "navLabel": "12 Dec 2026",
+      "lastModified": "2026-12-13",
+      "canonical": "/answer/2026-12-12/"
     }
   ],
   "nav": [
@@ -245,6 +256,10 @@
     {
       "label": "Answer archive",
       "href": "/answer/"
+    },
+    {
+      "label": "12 Dec 2026",
+      "href": "/answer/2026-12-12/"
     },
     {
       "label": "Pricing",

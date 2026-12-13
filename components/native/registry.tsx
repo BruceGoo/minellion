@@ -1,4 +1,4 @@
-import AnswerPage from "./AnswerPage";
+import AnswerPage, { AnswerDayPage } from "./AnswerPage";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -28,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/how-scoring-works/": HowScoringWorksPage,
   "/answer/": AnswerPage,
+  "/answer/2026-12-12/": AnswerDayPage,
   "/privacy/": LegalPage,
   "/refund/": LegalPage,
   "/terms/": LegalPage,

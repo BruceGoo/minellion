@@ -1,0 +1,92 @@
+{
+  "title": "Minellion Answers 12 December 2026: All 7 Prompts",
+  "description": "The seven Minellion answers for 12 December 2026: each prompt's deepest recorded answer with blocks dug and rarity tier, collapsed so nothing is spoiled.",
+  "h1": "Minellion Answers for 12 December 2026",
+  "heroText": "The minellion answers 12/12/2026 record: all seven prompts of the 12 December daily dig, each collapsed so nothing is spoiled until you open the one you need.",
+  "ctas": [
+    {
+      "label": "Minellion answers by date: the whole archive",
+      "href": "/answer/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "todays-prompts",
+      "title": "The seven prompts of 12 December 2026",
+      "body": "Here are the seven minellion answers for december 12, 2026, in the same collapsed display as the home page. Open only the prompt you want; the rest stay hidden.",
+      "items": [
+        {
+          "title": "Prompt 1",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 2",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 3",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 4",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 5",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 6",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        },
+        {
+          "title": "Prompt 7",
+          "body": "Collapsed by default. Open it to reveal the deepest recorded answer, its blocks dug and rarity tier."
+        }
+      ]
+    },
+    {
+      "id": "what-you-see-on-opening",
+      "title": "What you see when you open a prompt",
+      "body": "Opening a prompt reveals the verified deepest recorded answers for it, each with its blocks dug and rarity tier, plus the record time and a link to the original minellion.io results page as the source. Beside each answer sits a short note: the blocks dug determine the tier. The full tier and depth table lives on /how-scoring-works/ rather than repeated here."
+    },
+    {
+      "id": "yesterday-and-tomorrow",
+      "title": "Yesterday and tomorrow",
+      "body": "Yesterday's record is at /answer/2026-12-11/. The next day's record appears at /answer/2026-12-13/ once it exists — if 13 December is not yet recorded, that page says so honestly. This site never shows placeholder answers. To jump to any other recorded date, browse /answer/."
+    },
+    {
+      "id": "how-this-record-was-made",
+      "title": "How this record was made",
+      "body": "This record was taken from the original's daily results page after the 00:00 UTC reset, the same way as every day on the home page."
+    },
+    {
+      "id": "unofficial-note",
+      "title": "One honest note",
+      "body": "This page is unofficial and corresponds only to minellion.io. It is a free reference record — nothing here is for sale."
+    },
+    {
+      "id": "open-the-prompts",
+      "title": "Open the prompts you need",
+      "body": "That's the whole record. Scroll back up and open the prompts you want to see."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these the minellion answers for 12/12/2026?",
+      "answer": "Yes. This page records the seven prompts of the 12 December 2026 daily dig, each collapsed until you open it."
+    },
+    {
+      "question": "Is this record official?",
+      "answer": "No. This site is unofficial and the answers correspond only to minellion.io, the original game. Same-name sites score differently, so these answers do not carry over to them."
+    },
+    {
+      "question": "What does the blocks-dug number mean?",
+      "answer": "It is how many blocks each named answer earned in the dig, and it is what determines the rarity tier shown beside it. /how-scoring-works/ has the full tier and depth table."
+    },
+    {
+      "question": "When was this record taken?",
+      "answer": "After the 00:00 UTC prompt reset, from the original minellion.io daily results page."
+    }
+  ]
+}

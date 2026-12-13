@@ -29,6 +29,9 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
                 <li><Link href="/">Today's Minellion answers</Link></li>
                 <li><Link href="/how-scoring-works/">How Minellion scoring works: every tier and block</Link></li>
                 <li><Link href="/contact/">Report a wrong answer</Link></li>
+                {content.ctas?.map((c: { label: string; href: string }) => (
+                  <li key={c.href}><Link href={c.href}>{c.label}</Link></li>
+                ))}
               </ul>
             ) : null}
           </Section>
@@ -49,6 +52,64 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
         <Closing id="back-to-the-dig" title="Back to today's dig"
           line="Open today's seven answers one prompt at a time."
           action={<Link className="ss-primary dig-closing" href="#dig">Open today's answers</Link>} />
+      </main>
+      <SiteFooter route={route} config={config} />
+    </>
+  );
+}
+
+/**
+ * /answer/<date>/ as a content page (its words in content/answer-<date>.json):
+ * the archive's own header, tool, sections, FAQ and footer, in the /answer/ family.
+ * The record is read, never invented: a day without public/records/<date>.json
+ * shows the tool's own not-recorded line above the copy's account of the day.
+ */
+export function AnswerDayPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+  const date = route.path.split("/").filter(Boolean).pop() ?? "";
+  const sections = content.sections ?? [];
+  return (
+    <>
+      <SiteHeader route={route} content={content} config={config} />
+      <main id="main" className="pricing-main">
+        <div className="sky-band dig-stage">
+          <HeroTool id="answers" title={content.h1} intro={content.heroText}>
+            <TodaysDig t={t} contactHref="/contact/" initialDate={date} />
+          </HeroTool>
+        </div>
+        {sections.map((s, i) => (
+          <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}>
+            {s.body ? <p>{s.body}</p> : null}
+            {Array.isArray(s.items) ? (
+              <ul>
+                {s.items.map((it: unknown, n: number) => (
+                  <li key={n}>{typeof it === "string" ? it : (<><strong>{(it as { title?: string }).title}</strong>{(it as { body?: string }).body ? <> — {(it as { body: string }).body}</> : null}</>)}</li>
+                ))}
+              </ul>
+            ) : null}
+            {s.id === content.sections[content.sections.length - 1]?.id && content.ctas?.length ? (
+              <ul>
+                {content.ctas.map((c: { label: string; href: string }) => (
+                  <li key={c.href}><Link href={c.href}>{c.label}</Link></li>
+                ))}
+              </ul>
+            ) : null}
+          </Section>
+        ))}
+        <Section id="related" title="Beside this day" band={sections.length % 2 === 1}>
+          <ul>
+            <li><Link href="/answer/">Minellion answers by date: the whole archive</Link></li>
+            <li><Link href="/">Minellion Answer Today: today's seven answers</Link></li>
+          </ul>
+        </Section>
+        {content.faq?.length ? (
+          <Section id="questions" title={t.faqHeading} band={sections.length % 2 === 0}>
+            <Faq items={content.faq} />
+          </Section>
+        ) : null}
+        <Closing id="back-to-the-archive" title="Back to the answers archive"
+          line="Every recorded day, one prompt at a time."
+          action={<Link className="button" href="/answer/">Browse the answers archive</Link>} />
       </main>
       <SiteFooter route={route} config={config} />
     </>
