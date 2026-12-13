@@ -4,6 +4,7 @@ import { HeroTool, Section, Faq, Closing } from "@/components/Layout";
 import { DigTiers, TodaysDig } from "@/components/native/TodaysDig";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { dayWords } from "@/lib/minellion-record";
+import { latestStaticRecord } from "@/lib/static-records";
 import Link from "next/link";
 
 /** /answer/: the answers archive by date, in the scoring guide's family of sections. */
@@ -17,13 +18,32 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
         {/* The tool is the first screen, right under its H1; the archive's lead sits under it. */}
         <div className="sky-band dig-stage">
           <HeroTool id="answers" title={content.h1} intro={content.heroText}>
-            <TodaysDig t={t} contactHref="/contact/" />
+            {/* The latest built record is in the first HTML, so the seven rows never wait on a fetch. */}
+            <TodaysDig t={t} contactHref="/contact/" initial={latestStaticRecord() ?? undefined} />
           </HeroTool>
         </div>
-        {sections.map((s, i) => (
+        {sections.map((s, i) => {
+          const table = s.table as { caption?: string; columns?: string[]; rows?: { cells?: string[] }[] } | undefined;
+          return (
           <Section key={s.id} id={s.id} title={s.title} band={i % 2 === 1}
             aside={s.id === "date-archive" ? <DigTiers /> : undefined}>
             {s.body ? <p>{s.body}</p> : null}
+            {table?.columns?.length && table.rows?.length ? (
+              <div className="dig-table-wrap ss-scroll">
+                <table className="dig-table">
+                  {table.caption ? <caption>{table.caption}</caption> : null}
+                  <thead><tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+                  <tbody>
+                    {table.rows.map((r, n: number) => (
+                      <tr key={n}>
+                        <th scope="row">{r.cells?.[0]}</th>
+                        {r.cells?.slice(1).map((c, k: number) => <td key={k}>{c}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
             {s.id === "browse-the-archive" ? (
               <ul>
                 <li><Link href="/">Today's Minellion answers</Link></li>
@@ -35,7 +55,8 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
               </ul>
             ) : null}
           </Section>
-        ))}
+          );
+        })}
         {/* The questions come last, so the page ends back at the dig. */}
         <Section id="related" title="Beside the archive">
           <ul>

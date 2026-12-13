@@ -26,12 +26,17 @@ async function fetchJson(url: string): Promise<unknown | null> {
 
 function cleanRecord(value: unknown, date: string): DayRecord | null {
   if (!value || typeof value !== "object" || !Array.isArray((value as DayRecord).prompts)) return null;
-  const prompts = (value as DayRecord).prompts.slice(0, 7).map((p, i) => ({
-    prompt: typeof p?.prompt === "string" && p.prompt ? p.prompt : PROMPT_CATEGORIES[i],
-    answers: Array.isArray(p?.answers)
-      ? p.answers.filter((a) => a && typeof a.name === "string" && Number.isFinite(a.blocks)).sort((a, b) => b.blocks - a.blocks)
-      : [],
-  }));
+  const source = (value as DayRecord).prompts.slice(0, 7);
+  // Always seven rows: a day recorded with fewer prompts still gets one row per prompt category.
+  const prompts = PROMPT_CATEGORIES.slice(0, 7).map((_, i) => {
+    const p = source[i] as DayRecord["prompts"][number] | undefined;
+    return {
+      prompt: typeof p?.prompt === "string" && p.prompt ? p.prompt : PROMPT_CATEGORIES[i],
+      answers: Array.isArray(p?.answers)
+        ? p.answers.filter((a) => a && typeof a.name === "string" && Number.isFinite(a.blocks)).sort((a, b) => b.blocks - a.blocks)
+        : [],
+    };
+  });
   return { date, prompts };
 }
 
@@ -140,8 +145,7 @@ export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrin
       </div>
 
       {record ? (() => {
-        // In sight: the start row and every prompt that has an answer to reveal.
-        // Prompts still "Not out yet" are used rarely: one closed group holds them and the other days.
+        // Every prompt of the day is a row, in sight: one not recorded yet says so and opens on "Not out yet".
         const row = (p: DayRecord["prompts"][number], i: number) => {
             const isOpen = open === i;
             const panelId = `${uid}-p${i}`;
@@ -194,17 +198,14 @@ export function TodaysDig({ t, contactHref, initialDate, initial }: { t: UiStrin
               </li>
             );
         };
-        const main = record.prompts.map((p, i) => ({ p, i })).filter(({ p, i }) => i === 0 || p.answers.length > 0);
-        const rest = record.prompts.map((p, i) => ({ p, i })).filter(({ p, i }) => i !== 0 && p.answers.length === 0);
         return (
           <>
             <ol className="dig-rows">
-              {main.map(({ p, i }) => row(p, i))}
+              {record.prompts.map((p, i) => row(p, i))}
             </ol>
-            {rest.length || (index && index.length) ? (
+            {index && index.length ? (
               <details className="dig-archive">
                 <summary className="dig-archive-title">{t.digMoreHeading}</summary>
-                {rest.length ? <ol className="dig-rows dig-rows-more">{rest.map(({ p, i }) => row(p, i))}</ol> : null}
                 {index && index.length ? <p className="dig-archive-lede">{t.digArchiveHeading}</p> : null}
                 {index && index.length ? (
                   <ul className="dig-days">

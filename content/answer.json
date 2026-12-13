@@ -27,7 +27,38 @@
     {
       "id": "how-records-are-made",
       "title": "How each record is made",
-      "body": "The owner completes the day's dig on minellion.io, then copies the names and blocks dug from the official results page. The record is published after the 00:00 UTC prompt change, and the previous day's answers join the archive above. That is how every minellion previous answers entry here is a real record of a real run, not a guess."
+      "body": "The owner completes the day's dig on minellion.io, then copies the names and blocks dug from the official results page. The record is published after the 00:00 UTC prompt change, and the previous day's answers join the archive above. That is how every minellion previous answers entry here is a real record of a real run, not a guess.",
+      "table": {
+        "caption": "How one day's record gets here",
+        "columns": [
+          "Step",
+          "What happens",
+          "What it gives you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The dig",
+              "The day's Daily is played once on minellion.io",
+              "The seven prompts and the names that scored"
+            ]
+          },
+          {
+            "cells": [
+              "The record",
+              "Names and blocks dug are copied from the official results page",
+              "One file per UTC date"
+            ]
+          },
+          {
+            "cells": [
+              "The release",
+              "Published after the 00:00 UTC prompt change",
+              "Today's seven answers, collapsed; yesterday joins the archive"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "which-game-this-covers",
