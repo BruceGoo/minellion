@@ -51,7 +51,8 @@ export default function AnswerPage({ route, content, config }: NativeRouteProps)
         ) : null}
         <Closing id="back-to-the-dig" title="Back to today's dig"
           line="Open today's seven answers one prompt at a time."
-          action={<Link className="ss-primary dig-closing" href="#dig">Open today's answers</Link>} />
+          action={<Link className="ss-primary dig-closing" href="#dig">Open today's answers</Link>}>
+        </Closing>
       </main>
       <SiteFooter route={route} config={config} />
     </>
@@ -109,7 +110,8 @@ export function AnswerDayPage({ route, content, config }: NativeRouteProps) {
         ) : null}
         <Closing id="back-to-the-archive" title="Back to the answers archive"
           line="Every recorded day, one prompt at a time."
-          action={<Link className="button" href="/answer/">Browse the answers archive</Link>} />
+          action={<Link className="button" href="/answer/">Browse the answers archive</Link>}>
+        </Closing>
       </main>
       <SiteFooter route={route} config={config} />
     </>
@@ -130,7 +132,8 @@ export function AnswerRecordPage({ route, content, config, date }: NativeRoutePr
         </Section>
         <Closing id="more" title="More days"
           line="Every recorded day is in the answers archive."
-          action={<Link className="button" href="/answer/">Browse the answers archive</Link>} />
+          action={<Link className="button" href="/answer/">Browse the answers archive</Link>}>
+        </Closing>
       </main>
       <SiteFooter route={route} config={config} />
     </>
