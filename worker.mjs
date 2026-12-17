@@ -148,6 +148,24 @@ export function permanentRedirectStatus(status) {
   return status === 307 ? 308 : status;
 }
 
+// - An address that was linked before its page existed goes to the page that
+//   took its place, before the API or the assets are asked: the assets would
+//   answer the 404 page. /archive/ was the "Browse the archive" button's href
+//   on 2026-12-11; the archive is /answer/, and Search Console reported
+//   /archive/ as "Not found (404)" on 2026-12-17.
+const MOVED_PATHS = new Map([["/archive", "/answer/"]]);
+
+export function movedPathFor(requestUrl) {
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  // Keyed without the trailing slash, so /archive and /archive/ both move.
+  const moved = MOVED_PATHS.get(url.pathname.replace(/\/+$/, ""));
+  if (!moved) return null;
+  // Same scheme, host and query as the request, so preview and the custom domain both work.
+  url.pathname = moved;
+  return url.toString();
+}
+
 // - Next's hashed build output (/_next/static/), and the platform files
 //   emit-static-assets.mjs names by their hash (/__shipsite/static/), never
 //   change under their name, yet they were served max-age=0, so every page
@@ -162,6 +180,13 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The same rule for a moved address: GET and HEAD get 301, anything else keeps its method with 308.
+    const movedUrl = movedPathFor(request.url);
+    if (movedUrl) {
+      const headers = new Headers({ Location: movedUrl, "Cache-Control": "public, max-age=3600" });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers });
+    }
     // The site's own API (sign-in, payments, contact) answers before the
     // static pages: the contract's routes are never served as assets.
     const api = await handleApiRequest(request, env);
